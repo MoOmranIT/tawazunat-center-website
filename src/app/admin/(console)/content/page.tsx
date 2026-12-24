@@ -1,4 +1,5 @@
 import { ContentEditor } from "@/components/admin/content-editor";
+import { requireAdmin } from "@/lib/admin-auth";
 import { getAdminCatalog } from "@/lib/cms";
 
 function row(collection: string, item: { id: string; title: { ar: string }; status: string; seo: { metaTitle: string; metaDescription: string; canonicalUrl: string }; geo: { aiSummary: string; keyFacts: string[] } }) {
@@ -15,8 +16,11 @@ function row(collection: string, item: { id: string; title: { ar: string }; stat
   };
 }
 
-export default function AdminContentPage() {
-  const catalog = getAdminCatalog();
+export const dynamic = "force-dynamic";
+
+export default async function AdminContentPage() {
+  await requireAdmin();
+  const catalog = await getAdminCatalog();
   const rows = [
     row("كلمة المجلس", catalog.boardPage),
     row("كلمة المجلس", catalog.leadership[0]),

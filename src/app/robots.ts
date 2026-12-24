@@ -3,7 +3,7 @@ import { getSite } from "@/lib/cms";
 
 export default function robots(): MetadataRoute.Robots {
   const site = getSite();
-  const adminDisallow = site.robots.disallowAdmin ? ["/admin", "/api/"] : [];
+  const adminDisallow = site.robots.disallowAdmin ? ["/admin", "/admin/", "/api/"] : [];
 
   return {
     rules: [

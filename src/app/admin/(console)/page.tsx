@@ -1,7 +1,11 @@
+import { requireAdmin } from "@/lib/admin-auth";
 import { getHealthReport, getNavigation, getSite } from "@/lib/cms";
 
-export default function AdminOverviewPage() {
-  const health = getHealthReport();
+export const dynamic = "force-dynamic";
+
+export default async function AdminOverviewPage() {
+  await requireAdmin();
+  const health = await getHealthReport();
   const nav = getNavigation();
   const site = getSite();
   return (
