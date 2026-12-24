@@ -20,7 +20,6 @@ export function BoardSection() {
                   <strong>{person.quoteStrong.ar}</strong>
                   {person.quoteTail.ar}
                 </blockquote>
-                <p>{person.quote.ar}</p>
                 <div className="trustee-foot">
                   <div>
                     <div className="person">{person.title.ar}</div>
