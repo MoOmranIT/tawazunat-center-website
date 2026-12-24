@@ -20,10 +20,8 @@ export default function TawazunatIndexPage() {
           title2={index.titleLines[1].ar}
           description={index.description.ar}
           status={index.releaseStatus.ar}
-          note={index.illustrativeNote.ar}
           methodology={ui.methodology.ar}
           pillars={index.pillars}
-          metrics={index.metrics}
         />
       </section>
       <section className="section">

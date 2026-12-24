@@ -19,7 +19,9 @@ export default async function LibraryPage({
       <JsonLd data={breadcrumbSchema([{ name: "الرئيسية", path: "/" }, { name: library.page.title.ar, path: "/library" }])} />
       <section className="section">
         <div className="container">
-          <h1 className="sec-title">{library.page.title.ar}</h1>
+          <div className="sec-head">
+            <h1 className="sec-title">{library.page.title.ar}</h1>
+          </div>
           <div style={{ marginTop: 28 }}>
             <LibraryBrowser categories={library.categories} items={library.items} initialQuery={q ?? ""} />
           </div>

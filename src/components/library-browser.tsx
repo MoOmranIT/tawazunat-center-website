@@ -71,7 +71,7 @@ export function LibraryBrowser({
               exit={{ opacity: 0, y: 12 }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             >
-              <Image src={item.image} alt={item.imageAlt.ar} fill sizes="30vw" />
+              <Image className="photo-grade" src={item.image} alt={item.imageAlt.ar} fill sizes="30vw" />
               <span className="shade" />
               <span className="body">
                 <span className="lib-pill">{item.pill.ar}</span>

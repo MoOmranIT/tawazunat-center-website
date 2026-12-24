@@ -27,33 +27,44 @@ export function MotionRoot() {
       const dots = document.querySelector("[data-map-dots]");
       const route = document.querySelector("[data-route]");
       if (dots) {
-        gsap.fromTo(
-          dots,
-          { opacity: 0, clipPath: "circle(0% at 52% 42%)" },
-          { opacity: 1, clipPath: "circle(78% at 52% 42%)", duration: 1.1, ease: "power3.out" },
-        );
+        gsap.fromTo(dots, { opacity: 0 }, { opacity: 1, duration: 1.05, ease: "power3.out" });
       }
       if (route) {
         gsap.fromTo(route, { drawSVG: "0%" }, { drawSVG: "100%", duration: 1.05, delay: 0.35, ease: "power2.out" });
       }
       if (document.querySelector(".hero h1 .line > span")) {
         gsap.from(".hero h1 .line > span", {
-          yPercent: 110,
-          duration: 0.9,
+          clipPath: "inset(0 0 100% 0)",
+          yPercent: 18,
+          duration: 0.95,
           stagger: 0.12,
-          delay: 0.15,
+          delay: 0.12,
           ease: "power3.out",
         });
       }
 
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
         gsap.from(el, {
-          y: 28,
+          clipPath: "inset(0 0 18% 0)",
+          y: 16,
           opacity: 0,
-          duration: 0.8,
+          duration: 0.75,
           ease: "power3.out",
           scrollTrigger: { trigger: el, start: "top 86%" },
         });
+      });
+
+      gsap.utils.toArray<HTMLElement>("[data-axis]").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            duration: 0.9,
+            ease: "power2.out",
+            scrollTrigger: { trigger: el, start: "top 90%" },
+          },
+        );
       });
     });
 

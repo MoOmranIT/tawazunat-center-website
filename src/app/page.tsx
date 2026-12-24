@@ -2,13 +2,23 @@ import Link from "next/link";
 import { BoardSection } from "@/components/board-section";
 import { HashRedirect } from "@/components/hash-redirect";
 import { HeroMap } from "@/components/hero";
+import { IndexShowcase } from "@/components/index-showcase";
 import { JsonLd } from "@/components/json-ld";
 import { PublicShell } from "@/components/public-shell";
-import { getContact, getHero, getNavigation, getSite, getStats, getUi } from "@/lib/cms";
+import { getContact, getHero, getIndexProgram, getNavigation, getSite, getStats, getUi } from "@/lib/cms";
 import { breadcrumbSchema, organizationSchema, personSchemas } from "@/lib/schema";
 import { metadataFromSeo } from "@/lib/seo";
 
 export const metadata = metadataFromSeo(getSite().seo);
+
+function SearchIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="11" cy="11" r="6.25" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M16.2 16.2 L20.4 20.4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="square" />
+    </svg>
+  );
+}
 
 export default function HomePage() {
   const site = getSite();
@@ -17,6 +27,7 @@ export default function HomePage() {
   const hero = getHero();
   const stats = getStats();
   const contact = getContact();
+  const index = getIndexProgram();
   const gateways = [
     ...nav.header.filter((link) => link.href !== "/"),
     { href: "/contact", label: { ar: "التواصل", en: "Contact" } },
@@ -44,7 +55,7 @@ export default function HomePage() {
               <Link className="text-link" href="/about">{ui.heroSecondary.ar} ←</Link>
             </div>
             <form className="hero-search" action="/library">
-              <span aria-hidden="true">⌕</span>
+              <SearchIcon />
               <input name="q" placeholder={ui.searchPlaceholder.ar} aria-label={ui.searchPlaceholder.ar} />
             </form>
           </div>
@@ -65,12 +76,24 @@ export default function HomePage() {
 
       <BoardSection />
 
+      <section className="index-section" id="index">
+        <IndexShowcase
+          title={index.titleLines[0].ar}
+          title2={index.titleLines[1].ar}
+          description={index.description.ar}
+          status={index.releaseStatus.ar}
+          methodology={ui.methodology.ar}
+          pillars={index.pillars}
+        />
+      </section>
+
       <section className="section">
         <div className="container">
           <div className="sec-head" data-reveal>
             <h2 className="sec-title">{ui.gatewayHeading.ar}</h2>
             <p className="sec-aside">{ui.gatewayIntro.ar}</p>
           </div>
+          <span className="axis-rule" data-axis aria-hidden="true" />
           <div className="gateway-grid">
             {gateways.map((link) => (
               <Link className="gateway-card" href={link.href} key={link.href} data-reveal>

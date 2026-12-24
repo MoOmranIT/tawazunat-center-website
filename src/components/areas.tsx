@@ -27,7 +27,7 @@ export function Areas({ domains, explore }: { domains: Domain[]; explore: string
             onClick={() => setActive(index)}
             aria-pressed={open}
           >
-            <Image src={domain.image} alt={domain.imageAlt.ar} fill sizes="(max-width: 1100px) 100vw, 40vw" />
+            <Image className="photo-grade" src={domain.image} alt={domain.imageAlt.ar} fill sizes="(max-width: 1100px) 100vw, 40vw" />
             <span className="shade" />
             <span className="area-body">
               <span className="latin">{domain.num}</span>

@@ -25,19 +25,26 @@ export default function InitiativesPage() {
       />
       <section className="section">
         <div className="container">
-          <h1 className="sec-title">المبادرات والبرامج</h1>
+          <div className="sec-head">
+            <h1 className="sec-title">المبادرات والبرامج</h1>
+          </div>
           <p className="hero-desc">{page.geo.aiSummary}</p>
           <InitiativeBrowser items={items} />
         </div>
       </section>
       <section className="section journal-sec" id="journal">
         <div className="container">
-          <p className="kicker latin">{ui.journalKicker.ar}</p>
-          <h2 className="sec-title">المجلة العلمية</h2>
+          <div className="journal-head">
+            <div>
+              <p className="kicker latin">{ui.journalKicker.ar}</p>
+              <h2 className="sec-title">المجلة العلمية</h2>
+            </div>
+            <p className="sec-aside">{journal.summary.ar}</p>
+          </div>
           <JournalShowcase
             line1={journal.titleLines[0].ar}
             line2={journal.titleLines[1].ar}
-            vol={journal.issue.label}
+            vol="VOL. 01 · 2026"
             summary={journal.summary.ar}
             issn={journal.issn.ar}
             doi={journal.doiPrefix.ar}
