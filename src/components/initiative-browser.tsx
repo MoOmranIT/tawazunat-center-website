@@ -32,7 +32,7 @@ export function InitiativeBrowser({ items }: { items: Initiative[] }) {
       <div className="init-grid" style={{ marginTop: 24 }}>
         {visible.map((item) => (
           <Link className={`initiative${item.featured ? " featured" : ""}`} href={`/initiatives/${item.slug}`} key={item.id}>
-            <Image src={item.image} alt={item.imageAlt.ar} width={640} height={360} />
+            <Image className="photo-grade" src={item.image} alt={item.imageAlt.ar} width={640} height={360} />
             <span className="pad">
               <span className="top"><span className="num latin">{item.number}{item.featured ? " · FLAGSHIP" : ""}</span><span>↙</span></span>
               <span>

@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import { JsonLd } from "@/components/json-ld";
 import { PublicShell } from "@/components/public-shell";
 import { getMedia, getUi } from "@/lib/cms";
@@ -31,6 +32,7 @@ export default async function VisualDetail({ params }: { params: Promise<{ slug:
         <div className="container">
           <h1 className="sec-title">{item.title.ar}</h1>
           <p className="hero-desc">{item.subtitle.ar}</p>
+          <Image className="photo-grade" src={item.image} alt={item.imageAlt.ar} width={960} height={420} style={{ width: "100%", height: "auto", margin: "24px 0", objectFit: "cover" }} />
           <p>{item.durationLabel.ar}</p>
           <h2>{ui.transcriptHeading.ar}</h2>
           <p>{item.transcript.ar}</p>

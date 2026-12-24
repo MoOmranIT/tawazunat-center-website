@@ -33,43 +33,68 @@ export function JournalShowcase({
   email: string;
 }) {
   const [tab, setTab] = useState(steps[0]?.id ?? "submit");
-  const published = articles;
 
   return (
     <div className="journal-wrap">
       <div>
-        <div className="filters" role="tablist" aria-label="أقسام المجلة">
+        <div className="journal-tabs" role="tablist" aria-label="أقسام المجلة">
           {steps.map((step) => (
             <button
               key={step.id}
               type="button"
               role="tab"
+              id={`journal-tab-${step.id}`}
+              aria-controls={`journal-panel-${step.id}`}
               aria-selected={tab === step.id}
-              className={`chip-btn${tab === step.id ? " active" : ""}`}
+              className="journal-tab"
               onClick={() => setTab(step.id)}
             >
               {step.title.ar}
             </button>
           ))}
         </div>
-        <p className="hero-desc">{summary}</p>
-        <p>ISSN: {issn}</p>
-        <p>DOI: {doi}</p>
+
+        <dl className="spec-grid">
+          <div>
+            <dt className="latin" dir="ltr">ISSN</dt>
+            <dd>{issn}</dd>
+          </div>
+          <div>
+            <dt className="latin" dir="ltr">DOI</dt>
+            <dd>{doi}</dd>
+          </div>
+        </dl>
+
         {tab === "submit" ? (
-          <div className="hero-ctas">
-            <a className="btn" href={`mailto:${email}?subject=${encodeURIComponent(submitLabel)}`}>{submitLabel} ←</a>
+          <div className="journal-panel" role="tabpanel" id="journal-panel-submit" aria-labelledby="journal-tab-submit">
+            <p>{summary}</p>
+            <p>تُرسل الإسهامات إلى هيئة التحرير مع ملخص وبيانات الباحث، وفق معايير التقديم المعلنة للمجلة.</p>
+            <div className="hero-ctas">
+              <a className="btn" href={`mailto:${email}?subject=${encodeURIComponent(submitLabel)}`}>{submitLabel} ←</a>
+            </div>
           </div>
         ) : null}
+
         {tab === "review" ? (
-          <p>تخضع الإسهامات لمعايير المراجعة والتحكيم المعلنة قبل أي نشر.</p>
+          <div className="journal-panel" role="tabpanel" id="journal-panel-review" aria-labelledby="journal-tab-review">
+            <p>تخضع الإسهامات لمعايير المراجعة والتحكيم المعلنة قبل أي نشر.</p>
+            <p>تمر الأبحاث بفحص أولي ثم تحكيم علمي، ولا يُعتمد نص للنشر قبل استيفاء ملاحظات هيئة التحرير.</p>
+            <ol>
+              <li>استلام البحث والتحقق من اكتمال المتطلبات.</li>
+              <li>مراجعة علمية وفق المعايير المعلنة.</li>
+              <li>إبلاغ الباحث بالنتيجة قبل أي نشر.</li>
+            </ol>
+          </div>
         ) : null}
+
         {tab === "archive" ? (
-          <div>
-            {published.map((article) => (
-              <article key={article.id} className="faq-item" style={{ marginTop: 18 }}>
-                <h2>{article.title.ar}</h2>
+          <div className="journal-panel" role="tabpanel" id="journal-panel-archive" aria-labelledby="journal-tab-archive">
+            <p>الأعداد السابقة تُتاح بعد صدور العدد الأول. لا يتوفر بعد أرشيف منشور.</p>
+            {articles.map((article) => (
+              <article key={article.id} className="faq-item">
+                <h3>{article.title.ar}</h3>
                 <p>{article.abstract.ar}</p>
-                <Link href={`/journal/${article.slug}`}>{issueLabel}</Link>
+                <Link className="text-link" href={`/journal/${article.slug}`}>{issueLabel}</Link>
               </article>
             ))}
           </div>

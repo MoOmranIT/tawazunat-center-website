@@ -55,7 +55,7 @@ export function MediaPanel({
       <div className="media-grid">
         {items.map((item) => (
           <article className="media-card" key={item.slug}>
-            <Image src={item.image} alt={item.imageAlt.ar} fill sizes="30vw" />
+            <Image className="photo-grade" src={item.image} alt={item.imageAlt.ar} fill sizes="30vw" />
             <span className="shade" />
             <button
               className="play"
