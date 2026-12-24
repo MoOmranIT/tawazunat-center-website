@@ -13,5 +13,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/initiatives-old", "/index-old", "/media", "/media/:path*"],
+  matcher: ["/initiatives-old", "/index-old", "/media", "/media/:path*", "/board", "/journal"],
 };

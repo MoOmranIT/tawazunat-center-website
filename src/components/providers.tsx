@@ -36,8 +36,13 @@ export function Providers({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
+    const hash = window.location.hash;
+    const target = hash ? document.querySelector(hash) : null;
     const lenis = lenisRef.current;
-    if (lenis) lenis.scrollTo(0, { immediate: true });
+    if (target instanceof HTMLElement) {
+      if (lenis) lenis.scrollTo(target, { immediate: true });
+      else target.scrollIntoView();
+    } else if (lenis) lenis.scrollTo(0, { immediate: true });
     else window.scrollTo(0, 0);
     const refresh = window.setTimeout(() => {
       ScrollTrigger.refresh();

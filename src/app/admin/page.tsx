@@ -26,7 +26,10 @@ export default function AdminOverviewPage() {
         <table className="admin-table">
           <thead><tr><th>الصفحة</th><th>الرابط</th></tr></thead>
           <tbody>
-            {nav.header.map((link) => (
+            {[
+              ...nav.header,
+              { href: "/contact", label: { ar: "التواصل", en: "Contact" } },
+            ].map((link) => (
               <tr key={link.href}>
                 <td>{link.label.ar}</td>
                 <td className="latin"><a href={link.href}>{site.url}{link.href === "/" ? "/" : link.href}</a></td>

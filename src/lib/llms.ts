@@ -31,11 +31,11 @@ export function buildLlmsTxt(full = false) {
     "## الصفحات",
     "",
     `- الرئيسية: ${site.url}/`,
-    `- كلمة المجلس: ${site.url}/board`,
+    `- كلمة المجلس: ${site.url}/#board`,
     `- من نحن: ${site.url}/about`,
-    `- المبادرات والبرامج: ${site.url}/initiatives`,
+    `- المبادرات والمجلة: ${site.url}/initiatives`,
     `- مؤشر توازنات: ${site.url}/tawazunat-index`,
-    `- المجلة العلمية: ${site.url}/journal`,
+    `- المجلة العلمية: ${site.url}/initiatives#journal`,
     `- المكتبة المعرفية: ${site.url}/library`,
     `- المرئيات: ${site.url}/visuals`,
     `- الأخبار والفعاليات: ${site.url}/news`,
@@ -54,11 +54,11 @@ export function buildLlmsTxt(full = false) {
       ? block(site.name.ar, site.geo.aiSummary, site.geo.keyFacts, site.url)
       : "",
     getBoardPage().geo.includeInLlmsTxt
-      ? block(getBoardPage().title.ar, getBoardPage().geo.aiSummary, getBoardPage().geo.keyFacts, `${site.url}/board`)
+      ? block(getBoardPage().title.ar, getBoardPage().geo.aiSummary, getBoardPage().geo.keyFacts, `${site.url}/#board`)
       : "",
     ...getLeadership()
       .filter((item) => item.geo.includeInLlmsTxt)
-      .map((item) => block(item.title.ar, item.geo.aiSummary, item.geo.keyFacts, `${site.url}/board`)),
+      .map((item) => block(item.title.ar, item.geo.aiSummary, item.geo.keyFacts, `${site.url}/#board`)),
     getAbout().geo.includeInLlmsTxt
       ? block(getAbout().title.ar, getAbout().geo.aiSummary, getAbout().geo.keyFacts, `${site.url}/about`)
       : "",
@@ -69,7 +69,7 @@ export function buildLlmsTxt(full = false) {
       ? block(getIndexProgram().title.ar, getIndexProgram().geo.aiSummary, getIndexProgram().geo.keyFacts, `${site.url}/tawazunat-index`)
       : "",
     getJournal().geo.includeInLlmsTxt
-      ? block(getJournal().title.ar, getJournal().geo.aiSummary, getJournal().geo.keyFacts, `${site.url}/journal`)
+      ? block(getJournal().title.ar, getJournal().geo.aiSummary, getJournal().geo.keyFacts, `${site.url}/initiatives#journal`)
       : "",
     getLibrary().page.geo.includeInLlmsTxt
       ? block(getLibrary().page.title.ar, getLibrary().page.geo.aiSummary, getLibrary().page.geo.keyFacts, `${site.url}/library`)

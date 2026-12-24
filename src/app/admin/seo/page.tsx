@@ -37,13 +37,16 @@ export default function AdminSeoPage() {
 
   return (
     <>
-      <h1 className="sec-title" style={{ fontSize: 40 }}>الـ SEO والبيانات المنظمة</h1>
+      <h1 className="sec-title" style={{ fontSize: 40 }}>تحسين البحث (SEO)</h1>
       <p className="note">المعاينة تقرأ المحتوى المنشور في المستودع. تعديل المسودات يتم من إدارة المحتوى ولا يغيّر الموقع العام قبل ربط نظام الإنتاج.</p>
       <h2>صفحات التنقل</h2>
       <table className="admin-table">
         <thead><tr><th>الصفحة</th><th>الرابط</th></tr></thead>
         <tbody>
-          {nav.header.map((link) => (
+          {[
+            ...nav.header,
+            { href: "/contact", label: { ar: "التواصل", en: "Contact" } },
+          ].map((link) => (
             <tr key={link.href}>
               <td>{link.label.ar}</td>
               <td className="latin"><a href={link.href}>{site.url}{link.href === "/" ? "/" : link.href}</a></td>

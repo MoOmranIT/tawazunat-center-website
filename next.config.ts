@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
       { source: "/media/:slug", destination: "/visuals/:slug", permanent: true },
       { source: "/initiatives-old", destination: "/initiatives", permanent: true },
       { source: "/index-old", destination: "/tawazunat-index", permanent: true },
+      { source: "/board", destination: "/#board", permanent: true },
+      { source: "/journal", destination: "/initiatives#journal", permanent: true },
     ];
   },
 };

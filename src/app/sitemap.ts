@@ -6,11 +6,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date("2026-12-24");
   const paths = [
     "/",
-    "/board",
     "/about",
     "/initiatives",
     "/tawazunat-index",
-    "/journal",
     "/library",
     "/visuals",
     "/news",

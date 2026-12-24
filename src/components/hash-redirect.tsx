@@ -3,11 +3,11 @@
 import { useEffect } from "react";
 
 const HASH_ROUTES: Record<string, string> = {
-  "#words": "/board",
+  "#words": "/#board",
   "#about": "/about",
   "#initiatives": "/initiatives",
   "#index": "/tawazunat-index",
-  "#journal": "/journal",
+  "#journal": "/initiatives#journal",
   "#library": "/library",
   "#media": "/visuals",
   "#news": "/news",

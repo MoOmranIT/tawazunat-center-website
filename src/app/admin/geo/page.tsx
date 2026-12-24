@@ -7,7 +7,7 @@ export default function AdminGeoPage() {
   const fullFile = buildLlmsTxt(true);
   return (
     <>
-      <h1 className="sec-title" style={{ fontSize: 40 }}>الـ GEO وملفات محركات الذكاء الاصطناعي</h1>
+      <h1 className="sec-title" style={{ fontSize: 40 }}>جاهزية الذكاء (GEO)</h1>
       <h2>زواحف الذكاء الاصطناعي</h2>
       <table className="admin-table">
         <thead><tr><th>الزاحف</th><th>الحالة</th></tr></thead>

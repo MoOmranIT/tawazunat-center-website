@@ -48,7 +48,7 @@ export const journal = {
     },
   ],
   seo: seo({
-    path: "/journal",
+    path: "/initiatives#journal",
     title: "مجلة توازنات للبحث العلمي",
     description: "مجلة توازنات للبحث العلمي منصة علمية محكّمة تستقبل إسهامات الباحثين والأكاديميين.",
   }),

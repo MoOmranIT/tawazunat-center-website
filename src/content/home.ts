@@ -56,7 +56,7 @@ export const leadership = [
     image: "/images/chairman-asaad.png",
     imageAlt: L("أسعد الفهد، رئيس مجلس أمناء مركز توازنات للشراكات الجيوستراتيجية", "Asaad Al-Fahad, Chairman of the Board"),
     seo: seo({
-      path: "/board",
+      path: "/#board",
       title: "كلمة أسعد الفهد | توازنات",
       description: "كلمة رئيس مجلس أمناء مركز توازنات للشراكات الجيوستراتيجية، أسعد الفهد.",
     }),
@@ -89,7 +89,7 @@ export const leadership = [
     image: "/images/vicechair-shatha.png",
     imageAlt: L("شذى الجدعان، نائب رئيس مجلس أمناء مركز توازنات للشراكات الجيوستراتيجية", "Shatha Al-Jadaan, Vice-chair of the Board"),
     seo: seo({
-      path: "/board",
+      path: "/#board",
       title: "كلمة شذى الجدعان | توازنات",
       description: "كلمة نائب رئيس مجلس أمناء مركز توازنات للشراكات الجيوستراتيجية، شذى الجدعان.",
     }),
@@ -273,7 +273,7 @@ export const boardPage = {
   slug: "board",
   title: L("كلمة المجلس", "Board message"),
   seo: seo({
-    path: "/board",
+    path: "/#board",
     title: "كلمة المجلس | مركز توازنات للشراكات الجيوستراتيجية",
     description: "كلمتا رئيس مجلس أمناء مركز توازنات أسعد الفهد ونائب رئيس المجلس شذى الجدعان حول المعرفة والأسئلة الصحيحة والشراكة.",
   }),

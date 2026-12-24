@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 const links = [
   ["/admin", "لوحة المتابعة"],
   ["/admin/content", "إدارة المحتوى"],
-  ["/admin/seo", "الـ SEO والبيانات المنظمة"],
-  ["/admin/geo", "الـ GEO وملفات الذكاء الاصطناعي"],
+  ["/admin/seo", "تحسين البحث (SEO)"],
+  ["/admin/geo", "جاهزية الذكاء (GEO)"],
   ["/admin/media", "مكتبة الوسائط"],
 ];
 

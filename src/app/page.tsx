@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { BoardSection } from "@/components/board-section";
 import { HashRedirect } from "@/components/hash-redirect";
 import { HeroMap } from "@/components/hero";
 import { JsonLd } from "@/components/json-ld";
 import { PublicShell } from "@/components/public-shell";
 import { getContact, getHero, getNavigation, getSite, getStats, getUi } from "@/lib/cms";
-import { breadcrumbSchema, organizationSchema } from "@/lib/schema";
+import { breadcrumbSchema, organizationSchema, personSchemas } from "@/lib/schema";
 import { metadataFromSeo } from "@/lib/seo";
 
 export const metadata = metadataFromSeo(getSite().seo);
@@ -16,12 +17,15 @@ export default function HomePage() {
   const hero = getHero();
   const stats = getStats();
   const contact = getContact();
-  const gateways = nav.header.filter((link) => link.href !== "/");
+  const gateways = [
+    ...nav.header.filter((link) => link.href !== "/"),
+    { href: "/contact", label: { ar: "التواصل", en: "Contact" } },
+  ];
 
   return (
     <PublicShell>
       <HashRedirect />
-      <JsonLd data={[organizationSchema(), breadcrumbSchema([{ name: "الرئيسية", path: "/" }])]} />
+      <JsonLd data={[organizationSchema(), ...personSchemas(), breadcrumbSchema([{ name: "الرئيسية", path: "/" }])]} />
       <section className="hero" id="top">
         <div className="hero-grid" />
         <div className="grain" />
@@ -58,6 +62,8 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      <BoardSection />
 
       <section className="section">
         <div className="container">

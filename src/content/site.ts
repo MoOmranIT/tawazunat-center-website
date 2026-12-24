@@ -80,27 +80,25 @@ export const siteSettings = {
 export const navigation: { header: NavLink[]; footerCenter: NavLink[]; footerKnowledge: NavLink[] } = {
   header: [
     { href: "/", label: L("الرئيسية", "Home") },
-    { href: "/board", label: L("كلمة المجلس", "Board message") },
     { href: "/about", label: L("من نحن", "About") },
-    { href: "/initiatives", label: L("المبادرات والبرامج", "Initiatives and programs") },
+    { href: "/initiatives", label: L("المبادرات والمجلة", "Initiatives and journal") },
     { href: "/tawazunat-index", label: L("مؤشر توازنات", "Tawazunat Index") },
-    { href: "/journal", label: L("المجلة العلمية", "Journal") },
     { href: "/library", label: L("المكتبة المعرفية", "Library") },
     { href: "/visuals", label: L("المرئيات", "Media") },
     { href: "/news", label: L("الأخبار والفعاليات", "News and events") },
-    { href: "/contact", label: L("التواصل", "Contact") },
   ],
   footerCenter: [
     { href: "/about", label: L("عن توازنات", "About Tawazunat") },
     { href: "/about", label: L("مجالات العمل الستة", "Six fields of work") },
-    { href: "/initiatives", label: L("المبادرات والبرامج", "Initiatives and programs") },
-    { href: "/board", label: L("كلمة رئيس المجلس ونائبه", "Chair and vice-chair messages") },
+    { href: "/initiatives", label: L("المبادرات والمجلة", "Initiatives and journal") },
+    { href: "/#board", label: L("كلمة رئيس المجلس ونائبه", "Chair and vice-chair messages") },
   ],
   footerKnowledge: [
     { href: "/library", label: L("المكتبة المعرفية", "Knowledge library") },
     { href: "/tawazunat-index", label: L("مؤشر توازنات السنوي", "Annual Tawazunat Index") },
-    { href: "/journal", label: L("مجلة توازنات العلمية", "Tawazunat journal") },
+    { href: "/initiatives#journal", label: L("مجلة توازنات العلمية", "Tawazunat journal") },
     { href: "/news", label: L("الفعاليات والإعلام", "Events and media") },
+    { href: "/contact", label: L("التواصل", "Contact") },
   ],
 };
 
@@ -109,6 +107,8 @@ export const redirects: RedirectRule[] = [
   { from: "/index-old", to: "/tawazunat-index", status: 301 },
   { from: "/media", to: "/visuals", status: 301 },
   { from: "/media/:slug", to: "/visuals/:slug", status: 301 },
+  { from: "/board", to: "/#board", status: 301 },
+  { from: "/journal", to: "/initiatives#journal", status: 301 },
 ];
 
 export const ui = {
@@ -152,8 +152,8 @@ export const ui = {
   transcriptHeading: L("النص", "Transcript"),
   gatewayHeading: L("صفحات المركز", "Center pages"),
   gatewayIntro: L(
-    "كل محور من محاور المركز له صفحة مستقلة، من كلمة المجلس إلى التواصل وطلب الشراكة.",
-    "Each center area has its own page, from the board message to contact and partnership.",
+    "صفحات المركز، من التعريف والمبادرات والمجلة إلى المؤشر والمكتبة والتواصل.",
+    "Center pages, from the introduction and the initiatives and journal to the index, library, and contact.",
   ),
   openPage: L("افتح الصفحة", "Open the page"),
   contactName: L("الاسم", "Name"),
