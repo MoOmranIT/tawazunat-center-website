@@ -1,7 +1,11 @@
+import { requireAdmin } from "@/lib/admin-auth";
 import { getMediaLibrary } from "@/lib/cms";
 
-export default function AdminMediaPage() {
-  const assets = getMediaLibrary();
+export const dynamic = "force-dynamic";
+
+export default async function AdminMediaPage() {
+  await requireAdmin();
+  const assets = await getMediaLibrary();
   return (
     <>
       <h1 className="sec-title" style={{ fontSize: 40 }}>مكتبة الوسائط</h1>

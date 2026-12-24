@@ -1,7 +1,11 @@
+import { requireAdmin } from "@/lib/admin-auth";
 import { getSite } from "@/lib/cms";
 import { buildLlmsTxt } from "@/lib/llms";
 
-export default function AdminGeoPage() {
+export const dynamic = "force-dynamic";
+
+export default async function AdminGeoPage() {
+  await requireAdmin();
   const site = getSite();
   const shortFile = buildLlmsTxt(false);
   const fullFile = buildLlmsTxt(true);

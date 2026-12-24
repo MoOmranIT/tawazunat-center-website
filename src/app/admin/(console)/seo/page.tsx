@@ -1,4 +1,5 @@
 import { SeoInspector } from "@/components/admin/seo-inspector";
+import { requireAdmin } from "@/lib/admin-auth";
 import { getAdminCatalog, getNavigation, getSite } from "@/lib/cms";
 import { aboutSchema, datasetSchema, homeGraph, organizationSchema, periodicalSchema } from "@/lib/schema";
 
@@ -12,9 +13,12 @@ function record(
   return { id, title, url, metaTitle: seo.metaTitle, metaDescription: seo.metaDescription, ogTitle: seo.ogTitle, ogDescription: seo.ogDescription, schema };
 }
 
-export default function AdminSeoPage() {
+export const dynamic = "force-dynamic";
+
+export default async function AdminSeoPage() {
+  await requireAdmin();
   const site = getSite();
-  const catalog = getAdminCatalog();
+  const catalog = await getAdminCatalog();
   const nav = getNavigation();
   const records = [
     record("site", site.name.ar, site.seo.canonicalUrl, site.seo, homeGraph()),

@@ -149,7 +149,9 @@ export function getFaqsPage() {
   return faqsPage;
 }
 
-export function getAdminCatalog() {
+export async function getAdminCatalog() {
+  const { requireAdmin } = await import("@/lib/admin-auth");
+  await requireAdmin();
   return {
     siteSettings,
     leadership,
@@ -171,7 +173,7 @@ export function getAdminCatalog() {
   };
 }
 
-export type AdminCatalog = ReturnType<typeof getAdminCatalog>;
+export type AdminCatalog = Awaited<ReturnType<typeof getAdminCatalog>>;
 
 type Scored = {
   status: string;
@@ -197,7 +199,9 @@ function collectScored(): Scored[] {
   ];
 }
 
-export function getHealthReport() {
+export async function getHealthReport() {
+  const { requireAdmin } = await import("@/lib/admin-auth");
+  await requireAdmin();
   const items = collectScored();
   const publishedItems = items.filter((item) => item.status === "published");
   const missingTitle = publishedItems.filter((item) => item.seo.metaTitle.trim().length < 8).length;
@@ -234,7 +238,9 @@ export function getHealthReport() {
   };
 }
 
-export function getMediaLibrary() {
+export async function getMediaLibrary() {
+  const { requireAdmin } = await import("@/lib/admin-auth");
+  await requireAdmin();
   const assets = [
     { src: "/brand/logo-color.png", alt: siteSettings.name.ar, kind: "شعار" },
     { src: "/brand/logo-white.png", alt: `${siteSettings.name.ar} — النسخة البيضاء`, kind: "شعار" },

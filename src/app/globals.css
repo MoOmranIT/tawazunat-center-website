@@ -978,6 +978,15 @@ button, input { font: inherit; }
 .faq-item { background: var(--surface); border-radius: 18px; padding: 18px 20px; box-shadow: var(--shadow); }
 .faq-item h3 { margin: 0 0 8px; font-family: var(--font-display), Alexandria, sans-serif; font-size: 20px; }
 
+.admin-login { min-height: 100vh; display: grid; place-items: center; padding: 32px 18px; background: var(--canvas); }
+.admin-login-card { width: min(440px, 100%); background: var(--surface); border-radius: 26px; padding: 32px; box-shadow: var(--shadow); }
+.admin-login-card h1 { margin: 8px 0 10px; font-family: var(--font-display), Alexandria, sans-serif; font-size: 36px; color: var(--ink); }
+.admin-login-card p { color: var(--ink-3); line-height: 1.8; }
+.admin-login-form { display: grid; gap: 14px; margin-top: 18px; }
+.admin-login-form label { display: grid; gap: 6px; font-size: 14px; color: var(--ink-2); }
+.admin-login-form input { width: 100%; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: var(--canvas); color: var(--ink); font: inherit; }
+.admin-login-error { color: #1c4693; font-weight: 700; }
+.admin-logout { margin-top: 18px; width: 100%; border: 0; border-radius: 12px; padding: 10px 12px; background: rgba(255,255,255,0.08); color: white; font: inherit; cursor: pointer; }
 .admin-shell { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; background: var(--canvas); }
 .admin-side { background: #0d1c36; color: white; padding: 28px 18px; }
 .admin-side a { display: block; color: rgba(255,255,255,0.8); text-decoration: none; padding: 10px 12px; border-radius: 12px; }
