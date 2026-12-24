@@ -1,7 +1,9 @@
-import { getHealthReport } from "@/lib/cms";
+import { getHealthReport, getNavigation, getSite } from "@/lib/cms";
 
 export default function AdminOverviewPage() {
   const health = getHealthReport();
+  const nav = getNavigation();
+  const site = getSite();
   return (
     <>
       <h1 className="sec-title" style={{ fontSize: 40 }}>لوحة المتابعة</h1>
@@ -19,6 +21,20 @@ export default function AdminOverviewPage() {
         <article className="admin-card"><span>المرئيات</span><b className="tabular">{health.counts.media}</b></article>
         <article className="admin-card"><span>تغطية llms.txt</span><b className="tabular">{health.llmsCoverage}%</b></article>
       </div>
+      <section style={{ marginTop: 28 }}>
+        <h2>صفحات الموقع</h2>
+        <table className="admin-table">
+          <thead><tr><th>الصفحة</th><th>الرابط</th></tr></thead>
+          <tbody>
+            {nav.header.map((link) => (
+              <tr key={link.href}>
+                <td>{link.label.ar}</td>
+                <td className="latin"><a href={link.href}>{site.url}{link.href === "/" ? "/" : link.href}</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
       <section style={{ marginTop: 28 }}>
         <h2>تنبيهات</h2>
         {health.alerts.length ? (

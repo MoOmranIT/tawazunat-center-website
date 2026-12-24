@@ -78,6 +78,7 @@ export function datasetSchema() {
     creator: { "@type": "Organization", name: getSite().name.ar },
     license: index.dataset.license.ar,
     creativeWorkStatus: index.releaseStatus.ar,
+    url: `${siteUrl}/tawazunat-index`,
   };
 }
 

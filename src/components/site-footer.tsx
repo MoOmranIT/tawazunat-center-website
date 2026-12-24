@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { FooterNav } from "@/components/footer-nav";
 import { Logo } from "@/components/logo";
 import { getFooter, getNavigation, getSite, getUi } from "@/lib/cms";
 
@@ -17,19 +17,11 @@ export function SiteFooter() {
         </div>
         <div>
           <h2>المركز</h2>
-          <ul>
-            {nav.footerCenter.map((link) => (
-              <li key={link.label.ar}><Link href={link.href}>{link.label.ar}</Link></li>
-            ))}
-          </ul>
+          <FooterNav links={nav.footerCenter} />
         </div>
         <div>
           <h2>المعرفة والرصد</h2>
-          <ul>
-            {nav.footerKnowledge.map((link) => (
-              <li key={link.label.ar}><Link href={link.href}>{link.label.ar}</Link></li>
-            ))}
-          </ul>
+          <FooterNav links={nav.footerKnowledge} />
         </div>
         <div>
           <h2>التواصل والمكاتب</h2>

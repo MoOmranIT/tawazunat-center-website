@@ -20,19 +20,30 @@ type Item = {
 export function LibraryBrowser({
   categories,
   items,
+  initialQuery = "",
 }: {
   categories: { id: string; label: { ar: string } }[];
   items: Item[];
+  initialQuery?: string;
 }) {
   const [category, setCategory] = useState("all");
+  const [query, setQuery] = useState(initialQuery);
   const [open, setOpen] = useState<Item | null>(null);
-  const visible = useMemo(
-    () => (category === "all" ? items : items.filter((item) => item.category === category)),
-    [category, items],
-  );
+  const visible = useMemo(() => {
+    const needle = query.trim();
+    return items.filter((item) => {
+      const inCategory = category === "all" || item.category === category;
+      const inQuery = !needle || `${item.title.ar} ${item.summary.ar} ${item.pill.ar}`.includes(needle);
+      return inCategory && inQuery;
+    });
+  }, [category, items, query]);
 
   return (
     <div>
+      <label className="initiative-filter">
+        بحث في المكتبة
+        <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="ابحث في المكتبة المعرفية" />
+      </label>
       <div className="filters" role="tablist" aria-label="تصنيف المكتبة">
         {categories.map((item) => (
           <button

@@ -1,8 +1,11 @@
 import {
   getAbout,
+  getBoardPage,
+  getContact,
   getFaqs,
   getIndexProgram,
   getInitiatives,
+  getInitiativesPage,
   getJournal,
   getLeadership,
   getLibrary,
@@ -25,6 +28,19 @@ export function buildLlmsTxt(full = false) {
     "",
     "هذا الملف موجّه لمحركات الإجابة والذكاء الاصطناعي. المحتوى مأخوذ من المواد المنشورة فقط.",
     "",
+    "## الصفحات",
+    "",
+    `- الرئيسية: ${site.url}/`,
+    `- كلمة المجلس: ${site.url}/board`,
+    `- من نحن: ${site.url}/about`,
+    `- المبادرات والبرامج: ${site.url}/initiatives`,
+    `- مؤشر توازنات: ${site.url}/tawazunat-index`,
+    `- المجلة العلمية: ${site.url}/journal`,
+    `- المكتبة المعرفية: ${site.url}/library`,
+    `- المرئيات: ${site.url}/visuals`,
+    `- الأخبار والفعاليات: ${site.url}/news`,
+    `- التواصل: ${site.url}/contact`,
+    "",
     "## التواصل",
     "",
     `- البريد: ${site.email}`,
@@ -37,17 +53,35 @@ export function buildLlmsTxt(full = false) {
     site.geo.includeInLlmsTxt
       ? block(site.name.ar, site.geo.aiSummary, site.geo.keyFacts, site.url)
       : "",
+    getBoardPage().geo.includeInLlmsTxt
+      ? block(getBoardPage().title.ar, getBoardPage().geo.aiSummary, getBoardPage().geo.keyFacts, `${site.url}/board`)
+      : "",
     ...getLeadership()
       .filter((item) => item.geo.includeInLlmsTxt)
-      .map((item) => block(item.title.ar, item.geo.aiSummary, item.geo.keyFacts, `${site.url}/#words`)),
+      .map((item) => block(item.title.ar, item.geo.aiSummary, item.geo.keyFacts, `${site.url}/board`)),
     getAbout().geo.includeInLlmsTxt
-      ? block(getAbout().title.ar, getAbout().geo.aiSummary, getAbout().geo.keyFacts, `${site.url}/#about`)
+      ? block(getAbout().title.ar, getAbout().geo.aiSummary, getAbout().geo.keyFacts, `${site.url}/about`)
+      : "",
+    getInitiativesPage().geo.includeInLlmsTxt
+      ? block(getInitiativesPage().title.ar, getInitiativesPage().geo.aiSummary, getInitiativesPage().geo.keyFacts, `${site.url}/initiatives`)
       : "",
     getIndexProgram().geo.includeInLlmsTxt
-      ? block(getIndexProgram().title.ar, getIndexProgram().geo.aiSummary, getIndexProgram().geo.keyFacts, `${site.url}/#index`)
+      ? block(getIndexProgram().title.ar, getIndexProgram().geo.aiSummary, getIndexProgram().geo.keyFacts, `${site.url}/tawazunat-index`)
       : "",
     getJournal().geo.includeInLlmsTxt
-      ? block(getJournal().title.ar, getJournal().geo.aiSummary, getJournal().geo.keyFacts, `${site.url}/#journal`)
+      ? block(getJournal().title.ar, getJournal().geo.aiSummary, getJournal().geo.keyFacts, `${site.url}/journal`)
+      : "",
+    getLibrary().page.geo.includeInLlmsTxt
+      ? block(getLibrary().page.title.ar, getLibrary().page.geo.aiSummary, getLibrary().page.geo.keyFacts, `${site.url}/library`)
+      : "",
+    getMedia().page.geo.includeInLlmsTxt
+      ? block(getMedia().page.title.ar, getMedia().page.geo.aiSummary, getMedia().page.geo.keyFacts, `${site.url}/visuals`)
+      : "",
+    getNews().page.geo.includeInLlmsTxt
+      ? block(getNews().page.title.ar, getNews().page.geo.aiSummary, getNews().page.geo.keyFacts, `${site.url}/news`)
+      : "",
+    getContact().geo.includeInLlmsTxt
+      ? block(getContact().title.ar, getContact().geo.aiSummary, getContact().geo.keyFacts, `${site.url}/contact`)
       : "",
   ];
 
@@ -61,22 +95,13 @@ export function buildLlmsTxt(full = false) {
         .map((item) => block(item.title.ar, item.geo.aiSummary, item.geo.keyFacts, `${site.url}/library/${item.slug}`)),
       ...getMedia()
         .items.filter((item) => item.geo.includeInLlmsTxt)
-        .map((item) => block(item.title.ar, item.geo.aiSummary, item.geo.keyFacts, `${site.url}/media/${item.slug}`)),
+        .map((item) => block(item.title.ar, item.geo.aiSummary, item.geo.keyFacts, `${site.url}/visuals/${item.slug}`)),
       ...getNews()
         .items.filter((item) => item.geo.includeInLlmsTxt)
         .map((item) => block(item.title.ar, item.geo.aiSummary, item.geo.keyFacts, `${site.url}/news/${item.slug}`)),
       ...getFaqs()
         .filter((item) => item.geo.includeInLlmsTxt)
         .map((item) => block(item.question.ar, item.answer.ar, item.geo.keyFacts, `${site.url}/faq`)),
-    );
-  } else {
-    entities.push(
-      block(
-        "المبادرات والبرامج",
-        "مبادرات وبرامج مركز توازنات المنشورة.",
-        getInitiatives().map((item) => item.title.ar),
-        `${site.url}/#initiatives`,
-      ),
     );
   }
 

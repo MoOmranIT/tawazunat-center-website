@@ -6,17 +6,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date("2026-12-24");
   const paths = [
     "/",
-    "/faq",
+    "/board",
+    "/about",
     "/initiatives",
-    "/library",
+    "/tawazunat-index",
     "/journal",
-    "/media",
+    "/library",
+    "/visuals",
     "/news",
+    "/contact",
+    "/faq",
     "/en",
     ...getInitiatives().map((item) => `/initiatives/${item.slug}`),
     ...getLibrary().items.map((item) => `/library/${item.slug}`),
     ...getJournal().articles.filter((item) => item.status === "published").map((item) => `/journal/${item.slug}`),
-    ...getMedia().items.map((item) => `/media/${item.slug}`),
+    ...getMedia().items.map((item) => `/visuals/${item.slug}`),
     ...getNews().items.map((item) => `/news/${item.slug}`),
   ];
   return paths.map((path) => ({

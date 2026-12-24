@@ -79,34 +79,36 @@ export const siteSettings = {
 
 export const navigation: { header: NavLink[]; footerCenter: NavLink[]; footerKnowledge: NavLink[] } = {
   header: [
-    { href: "/#top", label: L("الرئيسية", "Home") },
-    { href: "/#words", label: L("كلمة المجلس", "Board message") },
-    { href: "/#about", label: L("من نحن", "About") },
-    { href: "/#initiatives", label: L("المبادرات والبرامج", "Initiatives and programs") },
-    { href: "/#index", label: L("مؤشر توازنات", "Tawazunat Index") },
-    { href: "/#journal", label: L("المجلة العلمية", "Journal") },
-    { href: "/#library", label: L("المكتبة المعرفية", "Library") },
-    { href: "/#media", label: L("المرئيات", "Media") },
-    { href: "/#news", label: L("الأخبار والفعاليات", "News and events") },
-    { href: "/#contact", label: L("التواصل", "Contact") },
+    { href: "/", label: L("الرئيسية", "Home") },
+    { href: "/board", label: L("كلمة المجلس", "Board message") },
+    { href: "/about", label: L("من نحن", "About") },
+    { href: "/initiatives", label: L("المبادرات والبرامج", "Initiatives and programs") },
+    { href: "/tawazunat-index", label: L("مؤشر توازنات", "Tawazunat Index") },
+    { href: "/journal", label: L("المجلة العلمية", "Journal") },
+    { href: "/library", label: L("المكتبة المعرفية", "Library") },
+    { href: "/visuals", label: L("المرئيات", "Media") },
+    { href: "/news", label: L("الأخبار والفعاليات", "News and events") },
+    { href: "/contact", label: L("التواصل", "Contact") },
   ],
   footerCenter: [
-    { href: "/#about", label: L("عن توازنات", "About Tawazunat") },
-    { href: "/#about", label: L("مجالات العمل الستة", "Six fields of work") },
-    { href: "/#initiatives", label: L("المبادرات والبرامج", "Initiatives and programs") },
-    { href: "/#words", label: L("كلمة رئيس المجلس ونائبه", "Chair and vice-chair messages") },
+    { href: "/about", label: L("عن توازنات", "About Tawazunat") },
+    { href: "/about", label: L("مجالات العمل الستة", "Six fields of work") },
+    { href: "/initiatives", label: L("المبادرات والبرامج", "Initiatives and programs") },
+    { href: "/board", label: L("كلمة رئيس المجلس ونائبه", "Chair and vice-chair messages") },
   ],
   footerKnowledge: [
-    { href: "/#library", label: L("المكتبة المعرفية", "Knowledge library") },
-    { href: "/#index", label: L("مؤشر توازنات السنوي", "Annual Tawazunat Index") },
-    { href: "/#journal", label: L("مجلة توازنات العلمية", "Tawazunat journal") },
-    { href: "/#news", label: L("الفعاليات والإعلام", "Events and media") },
+    { href: "/library", label: L("المكتبة المعرفية", "Knowledge library") },
+    { href: "/tawazunat-index", label: L("مؤشر توازنات السنوي", "Annual Tawazunat Index") },
+    { href: "/journal", label: L("مجلة توازنات العلمية", "Tawazunat journal") },
+    { href: "/news", label: L("الفعاليات والإعلام", "Events and media") },
   ],
 };
 
 export const redirects: RedirectRule[] = [
-  { from: "/initiatives-old", to: "/#initiatives", status: 301 },
-  { from: "/index-old", to: "/#index", status: 301 },
+  { from: "/initiatives-old", to: "/initiatives", status: 301 },
+  { from: "/index-old", to: "/tawazunat-index", status: 301 },
+  { from: "/media", to: "/visuals", status: 301 },
+  { from: "/media/:slug", to: "/visuals/:slug", status: 301 },
 ];
 
 export const ui = {
@@ -148,4 +150,16 @@ export const ui = {
   faqHeading: L("أسئلة موجزة", "Brief questions"),
   statsLabel: L("أرقام المركز", "Center figures"),
   transcriptHeading: L("النص", "Transcript"),
+  gatewayHeading: L("صفحات المركز", "Center pages"),
+  gatewayIntro: L(
+    "كل محور من محاور المركز له صفحة مستقلة، من كلمة المجلس إلى التواصل وطلب الشراكة.",
+    "Each center area has its own page, from the board message to contact and partnership.",
+  ),
+  openPage: L("افتح الصفحة", "Open the page"),
+  contactName: L("الاسم", "Name"),
+  contactEmail: L("البريد الإلكتروني", "Email"),
+  contactSubject: L("الموضوع", "Subject"),
+  contactMessage: L("الرسالة", "Message"),
+  contactSend: L("إرسال الاستفسار", "Send the inquiry"),
+  partnershipSubject: L("طلب شراكة", "Partnership request"),
 };

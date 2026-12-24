@@ -56,7 +56,7 @@ export const leadership = [
     image: "/images/chairman-asaad.png",
     imageAlt: L("أسعد الفهد، رئيس مجلس أمناء مركز توازنات للشراكات الجيوستراتيجية", "Asaad Al-Fahad, Chairman of the Board"),
     seo: seo({
-      path: "/#words",
+      path: "/board",
       title: "كلمة أسعد الفهد | توازنات",
       description: "كلمة رئيس مجلس أمناء مركز توازنات للشراكات الجيوستراتيجية، أسعد الفهد.",
     }),
@@ -89,7 +89,7 @@ export const leadership = [
     image: "/images/vicechair-shatha.png",
     imageAlt: L("شذى الجدعان، نائب رئيس مجلس أمناء مركز توازنات للشراكات الجيوستراتيجية", "Shatha Al-Jadaan, Vice-chair of the Board"),
     seo: seo({
-      path: "/#words",
+      path: "/board",
       title: "كلمة شذى الجدعان | توازنات",
       description: "كلمة نائب رئيس مجلس أمناء مركز توازنات للشراكات الجيوستراتيجية، شذى الجدعان.",
     }),
@@ -217,7 +217,7 @@ export const about = {
     },
   ],
   seo: seo({
-    path: "/#about",
+    path: "/about",
     title: "من نحن | مركز توازنات للشراكات الجيوستراتيجية",
     description: "مركز فكري وبحثي إقليمي تأسس عام 2025 بشراكة سعودية–كويتية. الرؤية والرسالة والقيم ومجالات العمل.",
   }),
@@ -251,7 +251,7 @@ export const contact = {
     { id: "media", label: L("للإعلاميين: طلب خبير", "Media: request an expert") },
   ],
   seo: seo({
-    path: "/#contact",
+    path: "/contact",
     title: "التواصل | مركز توازنات للشراكات الجيوستراتيجية",
     description: "تواصل مع مركز توازنات: الكويت +965 99 424 800، السعودية +966 55 90 71 965، tawazunatcenter@gmail.com.",
   }),
@@ -264,6 +264,23 @@ export const contact = {
       "البريد الإلكتروني: tawazunatcenter@gmail.com.",
       "الموقع الإلكتروني: www.tgpcenter.org.",
     ],
+  }),
+};
+
+export const boardPage = {
+  ...CONTENT_META,
+  id: "board-page",
+  slug: "board",
+  title: L("كلمة المجلس", "Board message"),
+  seo: seo({
+    path: "/board",
+    title: "كلمة المجلس | مركز توازنات للشراكات الجيوستراتيجية",
+    description: "كلمتا رئيس مجلس أمناء مركز توازنات أسعد الفهد ونائب رئيس المجلس شذى الجدعان حول المعرفة والأسئلة الصحيحة والشراكة.",
+  }),
+  geo: geo({
+    summary: "كلمة المجلس في مركز توازنات للشراكات الجيوستراتيجية تضم كلمة رئيس مجلس الأمناء أسعد الفهد وكلمة نائب رئيس مجلس الأمناء شذى الجدعان.",
+    facts: ["رئيس مجلس الأمناء: أسعد الفهد.", "نائب رئيس مجلس الأمناء: شذى الجدعان."],
+    entities: ["أسعد الفهد", "شذى الجدعان", "مركز توازنات للشراكات الجيوستراتيجية"],
   }),
 };
 

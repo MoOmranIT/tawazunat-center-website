@@ -32,7 +32,7 @@ export function SeoInspector({ records, redirects }: { records: SeoRecord[]; red
         <div>
           <h2>معاينة نتيجة البحث</h2>
           <div className="serp" dir="rtl">
-            <div className="url latin">{active.url}</div>
+            <div className="url latin"><a href={active.url}>{active.url}</a></div>
             <div className="title">{active.metaTitle}</div>
             <div className="desc">{active.metaDescription}</div>
           </div>

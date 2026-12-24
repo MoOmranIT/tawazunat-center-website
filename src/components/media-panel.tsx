@@ -35,7 +35,7 @@ export function MediaPanel({
       <div className="grain" />
       <div className="mv-top" style={{ display: "flex", justifyContent: "space-between", gap: 12 }}>
         <span className="pill" style={{ background: "rgba(255,255,255,0.1)", color: "white" }}>{liveLabel}</span>
-        <Link href="/media" style={{ color: "white" }}>{allLabel}</Link>
+        <Link href="/visuals" style={{ color: "white" }}>{allLabel}</Link>
       </div>
       <div className="media-head">
         <h2>
@@ -77,7 +77,7 @@ export function MediaPanel({
       </div>
       <div className="media-actions">
         {actions.map((action) => (
-          <Link key={action} href="/#contact">{action}</Link>
+          <Link key={action} href="/contact">{action}</Link>
         ))}
       </div>
     </div>

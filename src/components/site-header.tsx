@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 import { Logo } from "@/components/logo";
@@ -19,6 +20,7 @@ export function SiteHeader({
   darkLabel: string;
   menuLabel: string;
 }) {
+  const pathname = usePathname();
   const { resolvedTheme, setTheme } = useTheme();
   const [compact, setCompact] = useState(false);
   const [open, setOpen] = useState(false);
@@ -47,14 +49,14 @@ export function SiteHeader({
   return (
     <header className={`site-header${compact ? " is-compact" : ""}${open ? " is-open" : ""}`}>
       <div className="container">
-        <Link href="/#top" className="logo-link" aria-label="مركز توازنات للشراكات الجيوستراتيجية">
+        <Link href="/" className="logo-link" aria-label="مركز توازنات للشراكات الجيوستراتيجية">
           <Logo tone={dark ? "white" : "color"} width={compact ? 176 : 210} priority />
         </Link>
         <nav aria-label="التنقل الرئيسي">
           <ul className="nav-links">
             {links.map((link) => (
               <li key={link.href + link.label.ar}>
-                <Link href={link.href}>{link.label.ar}</Link>
+                <Link href={link.href} aria-current={pathname === link.href ? "page" : undefined}>{link.label.ar}</Link>
               </li>
             ))}
           </ul>
@@ -63,7 +65,7 @@ export function SiteHeader({
           <button className="theme-toggle" type="button" onClick={toggleTheme} aria-label="تبديل الوضع النهاري والليلي">
             {dark ? lightLabel : darkLabel}
           </button>
-          <Link className="btn" href="/#join">{cta}</Link>
+          <Link className="btn" href="/contact?type=partnership">{cta}</Link>
           <button className="menu-btn" type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
             {menuLabel}
           </button>
@@ -74,7 +76,7 @@ export function SiteHeader({
           <ul className="nav-links" style={{ display: "flex", flexWrap: "wrap" }}>
             {links.map((link) => (
               <li key={`m-${link.href}`}>
-                <Link href={link.href} onClick={() => setOpen(false)}>{link.label.ar}</Link>
+                <Link href={link.href} aria-current={pathname === link.href ? "page" : undefined} onClick={() => setOpen(false)}>{link.label.ar}</Link>
               </li>
             ))}
           </ul>

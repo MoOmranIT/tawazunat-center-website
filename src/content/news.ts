@@ -144,7 +144,7 @@ export const newsPage = {
   slug: "news",
   title: L("الأخبار والفعاليات", "News and events"),
   seo: seo({
-    path: "/#news",
+    path: "/news",
     title: "الأخبار والفعاليات | مركز توازنات",
     description: "مؤتمر توازنات الدولي والندوات وورش العمل والملتقيات الفكرية.",
   }),

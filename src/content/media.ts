@@ -26,7 +26,7 @@ export const mediaItems = rows.map(([slug, ar, en, subAr, subEn, duration, image
   imageAlt: L(`${ar} — مشهد من مرئيات توازنات`, `${en} — Tawazunat media still`),
   featured,
   seo: seo({
-    path: `/media/${slug}`,
+    path: `/visuals/${slug}`,
     title: `${ar} | مرئيات توازنات`,
     description: `${ar}: ${subAr}. المدة ${duration} دقيقة.`,
   }),
@@ -48,7 +48,7 @@ export const mediaPage = {
     L("طلب خبير للإعلام", "Request an expert for media"),
   ],
   seo: seo({
-    path: "/#media",
+    path: "/visuals",
     title: "مرئيات توازنات",
     description: "ورش ومحاضرات وندوات وجلسات حوارية من مركز توازنات للشراكات الجيوستراتيجية.",
   }),

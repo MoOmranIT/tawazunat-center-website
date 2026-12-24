@@ -30,7 +30,7 @@ export const indexProgram = {
     license: L("ستُعلن شروط الإتاحة مع الإصدار الأول", "Access terms will be announced with the first edition"),
   },
   seo: seo({
-    path: "/#index",
+    path: "/tawazunat-index",
     title: "مؤشر توازنات السنوي | مركز توازنات",
     description: "مؤشر توازنات السنوي إصدار بحثي دوري يقيس موضوعاً من اهتمامات المركز وفق منهجية معلنة. الإصدار الأول قريباً.",
   }),

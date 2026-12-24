@@ -98,7 +98,7 @@ export const libraryPage = {
   slug: "library",
   title: L("المكتبة المعرفية", "Knowledge library"),
   seo: seo({
-    path: "/#library",
+    path: "/library",
     title: "المكتبة المعرفية | مركز توازنات",
     description: "دراسات وأوراق سياسات وإحاطات وملفات تحليل جيوستراتيجي من مركز توازنات.",
   }),

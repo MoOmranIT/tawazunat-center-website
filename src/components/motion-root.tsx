@@ -36,13 +36,15 @@ export function MotionRoot() {
       if (route) {
         gsap.fromTo(route, { drawSVG: "0%" }, { drawSVG: "100%", duration: 1.05, delay: 0.35, ease: "power2.out" });
       }
-      gsap.from(".hero h1 .line > span", {
-        yPercent: 110,
-        duration: 0.9,
-        stagger: 0.12,
-        delay: 0.15,
-        ease: "power3.out",
-      });
+      if (document.querySelector(".hero h1 .line > span")) {
+        gsap.from(".hero h1 .line > span", {
+          yPercent: 110,
+          duration: 0.9,
+          stagger: 0.12,
+          delay: 0.15,
+          ease: "power3.out",
+        });
+      }
 
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
         gsap.from(el, {
@@ -53,24 +55,6 @@ export function MotionRoot() {
           scrollTrigger: { trigger: el, start: "top 86%" },
         });
       });
-
-      const pin = document.querySelector<HTMLElement>("[data-index-pin]");
-      if (pin && window.innerWidth > 1100) {
-        const pillars = gsap.utils.toArray<HTMLElement>("[data-pillar]");
-        ScrollTrigger.create({
-          trigger: pin,
-          start: "top top",
-          end: "+=140%",
-          pin: true,
-          scrub: 0.4,
-          onUpdate: (self) => {
-            const index = Math.min(pillars.length - 1, Math.floor(self.progress * pillars.length));
-            pillars.forEach((pillar, i) => pillar.classList.toggle("active", i === index));
-            const visual = document.querySelector<HTMLElement>("[data-index-step]");
-            if (visual) visual.dataset.indexStep = String(index + 1);
-          },
-        });
-      }
     });
 
     return () => {

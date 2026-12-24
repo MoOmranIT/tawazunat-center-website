@@ -11,6 +11,7 @@ type Row = {
   metaDescription: string;
   aiSummary: string;
   keyFacts: string;
+  url: string;
 };
 
 const STORAGE = "tawazunat-admin-drafts";
@@ -95,7 +96,7 @@ export function ContentEditor({ rows }: { rows: Row[] }) {
         <div style={{ overflow: "auto" }}>
           <table className="admin-table">
             <thead>
-              <tr><th>المجموعة</th><th>العنوان</th><th>الحالة</th></tr>
+              <tr><th>المجموعة</th><th>العنوان</th><th>الرابط</th><th>الحالة</th></tr>
             </thead>
             <tbody>
               {merged.map((row) => (
@@ -104,6 +105,7 @@ export function ContentEditor({ rows }: { rows: Row[] }) {
                   <td>
                     <button className="text-link" type="button" onClick={() => setActiveId(row.id)}>{row.title}</button>
                   </td>
+                  <td className="latin"><a href={row.url}>{row.url}</a></td>
                   <td>{row.status}</td>
                 </tr>
               ))}
@@ -119,6 +121,7 @@ export function ContentEditor({ rows }: { rows: Row[] }) {
             </div>
             {tab === "content" ? (
               <>
+                <p className="latin"><a href={active.url}>{active.url}</a></p>
                 <label>العنوان<input value={active.title} onChange={(event) => update({ title: event.target.value })} /></label>
                 <label>الحالة
                   <select value={active.status} onChange={(event) => update({ status: event.target.value })}>

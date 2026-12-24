@@ -1,4 +1,4 @@
-import { about, contact, footer, hero, leadership, stats } from "@/content/home";
+import { about, boardPage, contact, footer, hero, leadership, stats } from "@/content/home";
 import { faqs, faqsPage } from "@/content/faqs";
 import { indexProgram } from "@/content/index-edition";
 import { initiatives, initiativesPage } from "@/content/initiatives";
@@ -32,6 +32,7 @@ const snapshot = {
   stats,
   leadership,
   about,
+  boardPage,
   contact,
   footer,
   initiatives,
@@ -95,6 +96,10 @@ export function getAbout() {
   return about;
 }
 
+export function getBoardPage() {
+  return boardPage;
+}
+
 export function getContact() {
   return contact;
 }
@@ -149,7 +154,13 @@ export function getAdminCatalog() {
     siteSettings,
     leadership,
     about,
+    boardPage,
+    contact,
     initiatives,
+    initiativesPage,
+    libraryPage,
+    mediaPage,
+    newsPage,
     indexProgram,
     journal,
     libraryItems,
