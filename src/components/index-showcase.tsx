@@ -1,0 +1,88 @@
+"use client";
+
+import { useState } from "react";
+
+type Pillar = { id: string; num: string; title: { ar: string }; body: { ar: string } };
+type Metric = { id: string; label: { ar: string }; value: number };
+
+export function IndexShowcase({
+  title,
+  title2,
+  description,
+  status,
+  note,
+  methodology,
+  pillars,
+  metrics,
+}: {
+  title: string;
+  title2: string;
+  description: string;
+  status: string;
+  note: string;
+  methodology: string;
+  pillars: Pillar[];
+  metrics: Metric[];
+}) {
+  const [active, setActive] = useState(0);
+  const pillar = pillars[active] ?? pillars[0];
+
+  return (
+    <div className="index-pin" data-index-pin>
+      <div className="index-shell">
+        <div className="index-copy">
+          <span className="pill">{status}</span>
+          <h2>
+            {title}
+            <span>{title2}</span>
+          </h2>
+          <p className="hero-desc">{description}</p>
+          <div className="hero-ctas">
+            <a className="btn" href="#index-method">{methodology}</a>
+          </div>
+          <div className="pillars" id="index-method">
+            {pillars.map((item, index) => (
+              <button
+                key={item.id}
+                type="button"
+                data-pillar
+                className={`pillar${index === active ? " active" : ""}`}
+                onClick={() => setActive(index)}
+              >
+                <b>{item.num} · {item.title.ar}</b>
+                <span>{item.body.ar}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="index-visual" data-index-step="1">
+          <div className="grain" />
+          <p className="kicker">{note}</p>
+          <svg viewBox="0 0 420 240" role="img" aria-label="تصور هندسي لمنهجية مؤشر توازنات">
+            <defs>
+              <linearGradient id="idxLine" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#17478F" />
+                <stop offset="100%" stopColor="#278FCC" />
+              </linearGradient>
+            </defs>
+            <path d="M40 170 C 110 70, 180 70, 210 120 S 320 190, 380 78" fill="none" stroke="url(#idxLine)" strokeWidth="2.5" />
+            <circle cx="210" cy="120" r="46" fill="none" stroke="#1C4693" strokeWidth="1.5" opacity="0.45" />
+            <circle cx="210" cy="120" r="8" fill="#17478F" />
+            <path d="M210 74 L210 166" stroke="#278FCC" strokeWidth="1.5" />
+            <path d="M164 120 L256 120" stroke="#278FCC" strokeWidth="1.5" />
+            <text x="210" y="214" textAnchor="middle" fill="#17478F" fontSize="14">{pillar?.title.ar}</text>
+          </svg>
+          {metrics.map((metric) => (
+            <div className="metric" key={metric.id}>
+              <div className="metric-row">
+                <span>{metric.label.ar}</span>
+                <span className="tabular">{metric.value}</span>
+              </div>
+              <div className="track"><i style={{ width: `${metric.value}%` }} /></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
