@@ -28,7 +28,8 @@ function CarouselCard({
   scroll,
   index,
   count,
-  gap,
+  cardGap,
+  k,
   edgeOffset,
   minScale,
   arc,
@@ -40,7 +41,8 @@ function CarouselCard({
   scroll: MotionValue<number>;
   index: number;
   count: number;
-  gap: number;
+  cardGap: number;
+  k: number;
   edgeOffset: number;
   minScale: number;
   arc: number;
@@ -54,10 +56,18 @@ function CarouselCard({
     o -= Math.round(o / count) * count;
     return o;
   });
-  const x = useTransform(offset, (o) => o * gap);
   const scale = useTransform(offset, (o) => {
-    const t = Math.min(Math.abs(o) / edgeOffset, 1.3);
-    return 1 - (1 - minScale) * t;
+    const t = Math.min(Math.abs(o), edgeOffset * 1.3);
+    return Math.max(minScale, 1 - k * t);
+  });
+  const x = useTransform(offset, (o) => {
+    const abs = Math.abs(o);
+    const capped = Math.min(abs, edgeOffset * 1.3);
+    const maxLinear = (1 - minScale) / k;
+    const lin = Math.min(capped, maxLinear);
+    const distLin = lin * (itemWidth + cardGap) - (itemWidth * k * lin * lin) / 2;
+    const extra = capped > maxLinear ? (capped - maxLinear) * (itemWidth * minScale + cardGap) : 0;
+    return o < 0 ? -(distLin + extra) : distLin + extra;
   });
   const y = useTransform(x, (px) => {
     const t = px / halfWidth;
@@ -118,11 +128,13 @@ export function CylinderCarousel({
   const halfWidth = stageWidth / 2;
   const edgeOffset = (visibleItems + 1) / 2;
   const desktop = stageWidth >= 640;
+  const cardGap = desktop ? 14 : 12;
+  const k = (1 - minScale) / edgeOffset;
   const size = desktop
-    ? Math.min(itemWidth, (stageWidth * 0.96) / Math.min(visibleItems, 4.1))
-    : Math.min(240, stageWidth * 0.62);
+    ? Math.min(itemWidth, Math.floor((stageWidth - 4 * cardGap) / (5 - 10 * k)))
+    : Math.min(220, Math.floor(stageWidth * 0.58));
   const height = Math.round(size * (4 / 3));
-  const gap = desktop ? stageWidth / (visibleItems - 0.15) : stageWidth / 2.2;
+  const dragStep = size + cardGap;
   const arc = size * 0.18;
   const scroll = useMotionValue(0);
   const glideRef = useRef<AnimationPlaybackControls | null>(null);
@@ -166,12 +178,12 @@ export function CylinderCarousel({
   const onPointerMove = useCallback((event: ReactPointerEvent) => {
     if (!draggingRef.current) return;
     const d = drag.current;
-    scroll.set(d.startScroll - ((event.clientX - d.startX) * dragSpeed) / gap);
+    scroll.set(d.startScroll - ((event.clientX - d.startX) * dragSpeed) / dragStep);
     d.prevX = d.lastX;
     d.prevT = d.lastT;
     d.lastX = event.clientX;
     d.lastT = performance.now();
-  }, [scroll, gap, dragSpeed]);
+  }, [scroll, dragStep, dragSpeed]);
 
   const onPointerUp = useCallback((event: ReactPointerEvent) => {
     if (!draggingRef.current) return;
@@ -180,8 +192,8 @@ export function CylinderCarousel({
     const d = drag.current;
     const dt = d.lastT - d.prevT;
     const vpx = dt > 0 ? (d.lastX - d.prevX) / dt : 0;
-    settle((-vpx * dragSpeed * 1000) / gap);
-  }, [settle, gap, dragSpeed]);
+    settle((-vpx * dragSpeed * 1000) / dragStep);
+  }, [settle, dragStep, dragSpeed]);
 
   const rollBy = useCallback((dir: number) => {
     glideTo(Math.round(scroll.get()) + dir, scroll.getVelocity());
@@ -191,10 +203,10 @@ export function CylinderCarousel({
   const onWheel = useCallback((event: ReactWheelEvent) => {
     stopGlide();
     const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
-    scroll.set(scroll.get() + delta / gap);
+    scroll.set(scroll.get() + delta / dragStep);
     if (wheelSettleRef.current) window.clearTimeout(wheelSettleRef.current);
     wheelSettleRef.current = window.setTimeout(() => settle(scroll.getVelocity()), 140);
-  }, [scroll, gap, settle, stopGlide]);
+  }, [scroll, dragStep, settle, stopGlide]);
 
   useEffect(() => () => {
     window.clearTimeout(wheelSettleRef.current);
@@ -246,7 +258,8 @@ export function CylinderCarousel({
           scroll={scroll}
           index={index}
           count={count}
-          gap={gap}
+          cardGap={cardGap}
+          k={k}
           edgeOffset={edgeOffset}
           minScale={minScale}
           arc={arc}

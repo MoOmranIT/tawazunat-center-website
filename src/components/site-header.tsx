@@ -104,6 +104,7 @@ export function SiteHeader({
         </nav>
         <div className="nav-actions">
           <SearchExpand placeholder={searchPlaceholder} />
+          <Link className="header-lang" href="/en">EN</Link>
           <button
             ref={toggleRef}
             className={`theme-toggle${dark ? " is-dark" : ""}${pressed ? " is-pressed" : ""}`}
