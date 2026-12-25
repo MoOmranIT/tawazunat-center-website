@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { peninsulaMapSvg } from "@/components/map-markup";
 
 type Mode = "soft" | "hard";
@@ -55,8 +55,6 @@ export function PeninsulaMap({
 }) {
   const [mode, setMode] = useState<Mode>("soft");
   const [activeId, setActiveId] = useState("kuwait");
-  const active = useMemo(() => HUBS.find((hub) => hub.id === activeId) ?? HUBS[0], [activeId]);
-  const weight = mode === "soft" ? active.soft : active.hard;
 
   return (
     <div className="map-stage peninsula-map">
@@ -132,19 +130,6 @@ export function PeninsulaMap({
         <div className="map-card map-kwt">{kuwait} <span>· {kuwaitRole}</span></div>
         <div className="map-card map-ruh">{riyadh}</div>
       </div>
-      <aside className="map-panel" aria-live="polite">
-        <p className="kicker">{mode === "soft" ? "القوة الناعمة" : "القوة الخشنة"} · {active.role}</p>
-        <h3>{active.name}</h3>
-        <p>{active.note}</p>
-        <div className="metric">
-          <div className="metric-row">
-            <span>وزن التفاعل التوضيحي</span>
-            <span className="tabular">{weight}</span>
-          </div>
-          <div className="track"><i style={{ width: `${weight}%` }} /></div>
-        </div>
-        <p className="map-honesty">تمثيل منهجي توضيحي</p>
-      </aside>
     </div>
   );
 }

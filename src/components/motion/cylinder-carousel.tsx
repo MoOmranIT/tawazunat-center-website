@@ -117,10 +117,13 @@ export function CylinderCarousel({
   const stageWidth = width || 800;
   const halfWidth = stageWidth / 2;
   const edgeOffset = (visibleItems + 1) / 2;
-  const size = Math.min(itemWidth, (stageWidth * 0.62) / visibleItems);
+  const desktop = stageWidth >= 640;
+  const size = desktop
+    ? Math.min(itemWidth, (stageWidth * 0.96) / Math.min(visibleItems, 4.1))
+    : Math.min(240, stageWidth * 0.62);
   const height = Math.round(size * (4 / 3));
-  const gap = stageWidth / (visibleItems + 1);
-  const arc = size * 0.28;
+  const gap = desktop ? stageWidth / (visibleItems - 0.15) : stageWidth / 2.2;
+  const arc = size * 0.18;
   const scroll = useMotionValue(0);
   const glideRef = useRef<AnimationPlaybackControls | null>(null);
   const draggingRef = useRef(false);
@@ -235,7 +238,7 @@ export function CylinderCarousel({
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
       onWheel={onWheel}
-      style={{ height: height + 48 }}
+      style={{ height: height + 72 }}
     >
       {items.map((item, index) => (
         <CarouselCard
