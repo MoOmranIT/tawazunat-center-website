@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 
 type Pillar = { id: string; num: string; title: { ar: string }; body: { ar: string } };
 type Metric = { id: string; label: { ar: string }; value: number };
@@ -27,32 +27,11 @@ export function IndexShowcase({
   heading?: "h1" | "h2";
 }) {
   const [active, setActive] = useState(0);
-  const track = useRef<HTMLDivElement>(null);
   const pillar = pillars[active] ?? pillars[0];
   const Heading = heading;
 
-  useEffect(() => {
-    const node = track.current;
-    if (!node) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const desktop = window.matchMedia("(min-width: 1101px)");
-    if (reduce || !desktop.matches) return;
-
-    const onScroll = () => {
-      const rect = node.getBoundingClientRect();
-      const travel = node.offsetHeight - window.innerHeight;
-      if (travel <= 0) return;
-      const progress = Math.min(1, Math.max(0, -rect.top / travel));
-      const index = Math.min(pillars.length - 1, Math.floor(progress * pillars.length));
-      setActive(index);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [pillars.length]);
-
   return (
-    <div className="index-scroll" ref={track}>
+    <div className="index-scroll">
       <div className="index-pin" data-index-pin>
         <div className="index-shell">
           <div className="index-copy">
