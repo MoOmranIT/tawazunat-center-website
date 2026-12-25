@@ -1,5 +1,6 @@
 import { JsonLd } from "@/components/json-ld";
 import { LibraryBrowser } from "@/components/library-browser";
+import { LibraryCarousel } from "@/components/library-carousel";
 import { PublicShell } from "@/components/public-shell";
 import { getLibrary } from "@/lib/cms";
 import { breadcrumbSchema } from "@/lib/schema";
@@ -21,6 +22,7 @@ export default async function LibraryPage({
         <div className="container">
           <h1 className="sec-title">{library.page.title.ar}</h1>
           <div style={{ marginTop: 28 }}>
+            <LibraryCarousel items={library.items} />
             <LibraryBrowser categories={library.categories} items={library.items} initialQuery={q ?? ""} />
           </div>
         </div>
