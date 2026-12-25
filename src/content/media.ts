@@ -24,6 +24,7 @@ export const mediaItems = rows.map(([slug, ar, en, subAr, subEn, duration, image
   ),
   image,
   imageAlt: L(`${ar} — مشهد من مرئيات توازنات`, `${en} — Tawazunat media still`),
+  videoSrc: null as string | null,
   featured,
   seo: seo({
     path: `/visuals/${slug}`,

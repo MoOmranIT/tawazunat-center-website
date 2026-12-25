@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { useMemo, useState } from "react";
+import { SkeletonMedia } from "@/components/skeleton-media";
 
 type Item = {
   slug: string;
@@ -56,6 +56,7 @@ export function LibraryBrowser({
           </button>
         ))}
       </div>
+      {visible.length === 0 ? <p className="note">لا توجد نتائج مطابقة.</p> : null}
       <motion.div className="lib-row" layout>
         <AnimatePresence mode="popLayout">
           {visible.map((item) => (
@@ -71,7 +72,7 @@ export function LibraryBrowser({
               exit={{ opacity: 0, y: 12 }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             >
-              <Image src={item.image} alt={item.imageAlt.ar} fill sizes="30vw" />
+              <SkeletonMedia src={item.image} alt={item.imageAlt.ar} aspect="4 / 5" sizes="30vw" />
               <span className="shade" />
               <span className="body">
                 <span className="lib-pill">{item.pill.ar}</span>

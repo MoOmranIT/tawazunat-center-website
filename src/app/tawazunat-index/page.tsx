@@ -1,3 +1,4 @@
+import { IndexExplorer } from "@/components/index-explorer";
 import { IndexShowcase } from "@/components/index-showcase";
 import { JsonLd } from "@/components/json-ld";
 import { PublicShell } from "@/components/public-shell";
@@ -26,6 +27,7 @@ export default function TawazunatIndexPage() {
           metrics={index.metrics}
         />
       </section>
+      <IndexExplorer />
       <section className="section">
         <div className="container">
           <h2 className="sec-title">{ui.methodology.ar}</h2>

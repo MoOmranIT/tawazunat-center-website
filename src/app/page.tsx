@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { BoardSection } from "@/components/board-section";
+import { ContentSlider } from "@/components/content-slider";
 import { HashRedirect } from "@/components/hash-redirect";
 import { HeroMap } from "@/components/hero";
 import { JsonLd } from "@/components/json-ld";
 import { PublicShell } from "@/components/public-shell";
-import { getContact, getHero, getNavigation, getSite, getStats, getUi } from "@/lib/cms";
+import { StatsMarquee } from "@/components/stats-marquee";
+import { getContact, getHero, getMedia, getNews, getSite, getStats, getUi } from "@/lib/cms";
 import { breadcrumbSchema, organizationSchema, personSchemas } from "@/lib/schema";
 import { metadataFromSeo } from "@/lib/seo";
 
@@ -12,15 +14,12 @@ export const metadata = metadataFromSeo(getSite().seo);
 
 export default function HomePage() {
   const site = getSite();
-  const nav = getNavigation();
   const ui = getUi();
   const hero = getHero();
   const stats = getStats();
   const contact = getContact();
-  const gateways = [
-    ...nav.header.filter((link) => link.href !== "/"),
-    { href: "/contact", label: { ar: "التواصل", en: "Contact" } },
-  ];
+  const news = getNews();
+  const media = getMedia();
 
   return (
     <PublicShell>
@@ -43,42 +42,54 @@ export default function HomePage() {
               </Link>
               <Link className="text-link" href="/about">{ui.heroSecondary.ar} ←</Link>
             </div>
-            <form className="hero-search" action="/library">
-              <span aria-hidden="true">⌕</span>
-              <input name="q" placeholder={ui.searchPlaceholder.ar} aria-label={ui.searchPlaceholder.ar} />
-            </form>
           </div>
           <HeroMap kuwait={hero.kuwaitLabel.ar} kuwaitRole={hero.kuwaitRole.ar} riyadh={hero.riyadhLabel.ar} />
         </div>
       </section>
 
-      <section className="stats" aria-label={ui.statsLabel.ar}>
-        <div className="container stats-grid">
-          {stats.map((stat) => (
-            <div className="stat" key={stat.id}>
-              <b className={stat.accent ? "accent" : undefined}>{stat.value}</b>
-              <span>{stat.label.ar}</span>
-            </div>
-          ))}
-        </div>
-      </section>
+      <StatsMarquee stats={stats} label={ui.statsLabel.ar} />
 
       <BoardSection />
 
       <section className="section">
-        <div className="container">
-          <div className="sec-head" data-reveal>
-            <h2 className="sec-title">{ui.gatewayHeading.ar}</h2>
-            <p className="sec-aside">{ui.gatewayIntro.ar}</p>
+        <div className="container home-sliders">
+          <ContentSlider
+            label="الأخبار والفعاليات"
+            listingHref="/news"
+            listingLabel={ui.allNews.ar}
+            items={news.items.map((item) => ({
+              href: `/news/${item.slug}`,
+              title: item.title.ar,
+              summary: item.summary.ar,
+              image: item.image,
+              imageAlt: item.imageAlt.ar,
+              kicker: item.category.ar,
+            }))}
+          />
+          <ContentSlider
+            label="المكتبة المرئية"
+            listingHref="/visuals"
+            listingLabel={ui.allMedia.ar}
+            items={media.items.map((item) => ({
+              href: `/visuals/${item.slug}`,
+              title: item.title.ar,
+              summary: item.subtitle.ar,
+              image: item.image,
+              imageAlt: item.imageAlt.ar,
+              kicker: item.durationLabel.ar,
+            }))}
+          />
+        </div>
+      </section>
+
+      <section className="section section-tint" id="index-hook">
+        <div className="container index-hook">
+          <div>
+            <span className="kicker">مؤشر توازنات</span>
+            <h2 className="sec-title">مؤشر توازنات السنوي</h2>
+            <p className="hero-desc">إصدار بحثي دوري بمنهجية معلنة. الإصدار الأول قريباً، والأرقام المعروضة تمثيل منهجي توضيحي.</p>
           </div>
-          <div className="gateway-grid">
-            {gateways.map((link) => (
-              <Link className="gateway-card" href={link.href} key={link.href} data-reveal>
-                <h3>{link.label.ar}</h3>
-                <span>{ui.openPage.ar} ←</span>
-              </Link>
-            ))}
-          </div>
+          <Link className="btn" href="/tawazunat-index">استكشف المؤشر ←</Link>
         </div>
       </section>
 

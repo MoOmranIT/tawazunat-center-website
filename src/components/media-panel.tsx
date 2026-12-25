@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { Play } from "lucide-react";
 import { useState } from "react";
 
 type MediaItem = {
@@ -63,7 +64,7 @@ export function MediaPanel({
               aria-label={`تشغيل ${item.title.ar}`}
               onClick={() => setPlaying((current) => (current === item.slug ? null : item.slug))}
             >
-              {playing === item.slug ? "❚❚" : "▶"}
+              <Play size={16} fill="currentColor" aria-hidden="true" />
             </button>
             <div className="body">
               <h3>{item.title.ar}</h3>

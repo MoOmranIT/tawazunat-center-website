@@ -33,6 +33,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
         lightLabel={ui.themeLight.ar}
         darkLabel={ui.themeDark.ar}
         menuLabel={ui.menu.ar}
+        searchPlaceholder={ui.searchPlaceholder.ar}
       />
       <main id="main">{children}</main>
       <SiteFooter />
