@@ -663,10 +663,21 @@ button, input { font: inherit; }
   .index-scroll { height: 320vh; }
   .index-pin {
     position: sticky;
-    top: var(--nav-h);
-    min-height: calc(100vh - var(--nav-h));
-    height: calc(100vh - var(--nav-h));
+    top: 76px;
+    min-height: calc(100vh - 76px);
+    height: calc(100vh - 76px);
+    align-items: flex-start;
+    padding-top: 12px;
   }
+  .index-shell { gap: 20px; align-items: start; padding-top: 0; }
+  .index-copy h1, .index-copy h2 { margin-top: 6px; font-size: clamp(30px, 3.6vw, 44px); }
+  .index-copy .hero-desc { margin-top: 8px; font-size: 16px; line-height: 1.7; }
+  .index-copy .hero-ctas { margin-top: 10px; }
+  .pillars { gap: 3px; margin-top: 8px; }
+  .pillar { padding: 6px 12px; }
+  .index-visual { padding: 12px 16px; }
+  .index-visual svg { max-height: 148px; width: 100%; }
+  .index-visual .metric { margin-top: 4px; }
 }
 .index-shell {
   display: grid;
@@ -1329,7 +1340,7 @@ html[data-beui-vt="circle"]::view-transition-new(root) {
 }
 .slider-dots button.is-active { background: var(--corp); width: 22px; border-radius: 999px; }
 
-.peninsula-map { display: flex; flex-direction: column; gap: 10px; height: auto; min-height: 620px; }
+.peninsula-map { display: flex; flex-direction: column; gap: 10px; height: auto; }
 .peninsula-map .map-plane { position: relative; inset: auto; height: 460px; }
 .map-overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
 .map-toolbar, .map-panel { position: relative; z-index: 2; }
@@ -1386,6 +1397,8 @@ html[data-beui-vt="circle"]::view-transition-new(root) {
   outline: none;
   clip-path: inset(0);
   cursor: grab;
+  padding: 16px 0;
+  box-sizing: content-box;
 }
 .cylinder-card {
   position: absolute;
@@ -1414,16 +1427,18 @@ html[data-beui-vt="circle"]::view-transition-new(root) {
 }
 .cover-card-copy {
   position: absolute;
-  right: 12px;
-  left: 12px;
-  bottom: 12px;
+  right: 18px;
+  left: 18px;
+  bottom: 16px;
   z-index: 1;
+  padding: 16px 18px;
 }
 .cover-card-copy strong {
   display: block;
   margin-top: 8px;
   font-family: var(--font-display), Alexandria, sans-serif;
   font-weight: 800;
+  font-size: clamp(16px, 1.3vw, 20px);
   line-height: 1.35;
 }
 
@@ -1528,7 +1543,6 @@ html[data-beui-vt="circle"]::view-transition-new(root) {
 @media (max-width: 1100px) {
   .home-sliders, .index-explorer-grid, .news-grid-card { grid-template-columns: 1fr; }
   .index-hook { flex-direction: column; align-items: flex-start; }
-  .peninsula-map { min-height: 0; }
   .search-expand.is-open { max-width: min(260px, 62vw); }
 }
 @media (max-width: 640px) {
