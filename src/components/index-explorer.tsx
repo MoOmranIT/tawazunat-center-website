@@ -19,8 +19,8 @@ export function IndexExplorer() {
   return (
     <section className="section index-explorer">
       <div className="container">
-        <h2 className="sec-title">استكشاف أوزان المؤشر</h2>
-        <p className="hero-desc">حرّك الموجة لموازنة القراءة المنهجية. الأرقام المعروضة تمثيل منهجي توضيحي وليست نتائج إصدار منشور.</p>
+        <h2 className="sec-title">مؤشر توازنات</h2>
+        <p className="map-honesty">تمثيل منهجي توضيحي</p>
         <div className="index-explorer-grid">
           <article className="index-visual">
             <p className="kicker">وزن القوة الناعمة ↔ القوة الخشنة</p>

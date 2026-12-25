@@ -44,7 +44,7 @@ export function Timeline({ events, label }: { events: TimelineEvent[]; label: st
     return () => ro.disconnect();
   }, []);
 
-  const cardWidth = Math.min(340, (width || 800) * ((width || 800) < 640 ? 0.72 : 0.38));
+  const cardWidth = Math.min(380, (width || 800) * ((width || 800) < 640 ? 0.78 : 0.4));
   const step = cardWidth * 0.86;
 
   const glideTo = useCallback((to: number) => {
@@ -146,10 +146,10 @@ function TimelineCard({
 
   return (
     <motion.article className={`timeline-card${active ? " is-active" : ""}`} style={{ x, scale, zIndex, width: cardWidth, marginLeft: -cardWidth / 2 }} dir="rtl">
-      <SkeletonMedia src={event.image} alt={event.imageAlt} aspect="16 / 10" sizes="340px" />
-      <p className="kicker">{event.dateLabel}</p>
+      <SkeletonMedia src={event.image} alt={event.imageAlt} aspect="4 / 5" sizes="380px" />
+      <p className="timeline-date">{event.dateLabel}</p>
       <h3>{event.title}</h3>
-      <p className="timeline-summary">{event.summary}</p>
+      <p>{event.summary}</p>
       <p className="bio">{event.meta}</p>
       <Link className="text-link" href={event.href}>تفاصيل الفعالية ←</Link>
     </motion.article>

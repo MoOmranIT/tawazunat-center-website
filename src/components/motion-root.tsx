@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 
 export function MotionRoot() {
   useEffect(() => {
@@ -21,15 +22,19 @@ export function MotionRoot() {
       return () => window.removeEventListener("scroll", onScroll);
     }
 
-    gsap.registerPlugin(ScrollTrigger);
+    gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
     const ctx = gsap.context(() => {
-      const land = document.querySelector(".map-land");
-      const arcs = document.querySelectorAll(".map-arc");
-      if (land) {
-        gsap.fromTo(land, { opacity: 0 }, { opacity: 1, duration: 1.05, ease: "power3.out" });
+      const dots = document.querySelector("[data-map-dots]");
+      const route = document.querySelector("[data-route]");
+      if (dots) {
+        gsap.fromTo(
+          dots,
+          { opacity: 0, clipPath: "circle(0% at 52% 42%)" },
+          { opacity: 1, clipPath: "circle(78% at 52% 42%)", duration: 1.1, ease: "power3.out" },
+        );
       }
-      if (arcs.length) {
-        gsap.fromTo(arcs, { opacity: 0 }, { opacity: 0.55, duration: 0.9, delay: 0.25, stagger: 0.08, ease: "power2.out" });
+      if (route) {
+        gsap.fromTo(route, { drawSVG: "0%" }, { drawSVG: "100%", duration: 1.05, delay: 0.35, ease: "power2.out" });
       }
       if (document.querySelector(".hero h1 .line > span")) {
         gsap.from(".hero h1 .line > span", {

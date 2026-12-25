@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
 import { PublicShell } from "@/components/public-shell";
 import { VisualsGallery } from "@/components/visuals-gallery";
@@ -18,15 +17,6 @@ export default function VisualsPage() {
           <h1 className="sec-title">{media.page.title.ar}</h1>
           <div style={{ marginTop: 28 }}>
             <VisualsGallery items={media.items} />
-          </div>
-          <div className="faq-list" style={{ marginTop: 28 }}>
-            {media.items.map((item) => (
-              <article className="faq-item" key={item.id}>
-                <h2><Link href={`/visuals/${item.slug}`}>{item.title.ar}</Link></h2>
-                <p>{item.subtitle.ar}</p>
-                <p>{item.durationLabel.ar}</p>
-              </article>
-            ))}
           </div>
         </div>
       </section>

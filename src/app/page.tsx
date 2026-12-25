@@ -5,7 +5,6 @@ import { HashRedirect } from "@/components/hash-redirect";
 import { HeroMap } from "@/components/hero";
 import { JsonLd } from "@/components/json-ld";
 import { PublicShell } from "@/components/public-shell";
-import { SearchExpand } from "@/components/search-expand";
 import { StatsMarquee } from "@/components/stats-marquee";
 import { getContact, getHero, getMedia, getNews, getSite, getStats, getUi } from "@/lib/cms";
 import { breadcrumbSchema, organizationSchema, personSchemas } from "@/lib/schema";
@@ -42,9 +41,6 @@ export default function HomePage() {
                 <span className="arr" aria-hidden="true">←</span>
               </Link>
               <Link className="text-link" href="/about">{ui.heroSecondary.ar} ←</Link>
-            </div>
-            <div className="hero-search-wrap">
-              <SearchExpand placeholder={ui.searchPlaceholder.ar} />
             </div>
           </div>
           <HeroMap kuwait={hero.kuwaitLabel.ar} kuwaitRole={hero.kuwaitRole.ar} riyadh={hero.riyadhLabel.ar} />

@@ -219,6 +219,7 @@ export function CylinderCarousel({
       dir="ltr"
       role="application"
       aria-roledescription="عرض أسطواني"
+      aria-label="أغلفة الإصدارات المختارة"
       tabIndex={0}
       onKeyDown={(event) => {
         if (event.key === "ArrowRight") {

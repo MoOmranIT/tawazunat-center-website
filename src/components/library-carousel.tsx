@@ -14,7 +14,7 @@ type Item = {
 
 export function LibraryCarousel({ items }: { items: Item[] }) {
   return (
-    <div className="library-carousel">
+    <div className="library-carousel" aria-label="إصدارات مختارة">
       <p className="kicker">إصدارات مختارة</p>
       <CylinderCarousel autoRotate={false} itemWidth={210} visibleItems={5}>
         {items.map((item) => (
@@ -27,7 +27,6 @@ export function LibraryCarousel({ items }: { items: Item[] }) {
           </Link>
         ))}
       </CylinderCarousel>
-      <p className="bio">اسحب أو استخدم عجلة الفأرة أو مفاتيح الأسهم لاستعراض الأغلفة. القائمة الكاملة أدناه.</p>
     </div>
   );
 }

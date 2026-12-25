@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
+import { Moon, Sun } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { SearchExpand } from "@/components/search-expand";
 import type { NavLink } from "@/content/types";
@@ -105,15 +106,21 @@ export function SiteHeader({
           <SearchExpand placeholder={searchPlaceholder} />
           <button
             ref={toggleRef}
-            className={`theme-toggle${pressed ? " is-pressed" : ""}`}
+            className={`theme-toggle${dark ? " is-dark" : ""}${pressed ? " is-pressed" : ""}`}
             type="button"
             onClick={toggleTheme}
             onPointerDown={() => setPressed(true)}
             onPointerUp={() => setPressed(false)}
             onPointerLeave={() => setPressed(false)}
-            aria-label="تبديل الوضع النهاري والليلي"
+            aria-label={dark ? "التبديل إلى الوضع النهاري" : "التبديل إلى الوضع الليلي"}
+            aria-pressed={dark}
           >
-            {dark ? lightLabel : darkLabel}
+            <Sun className="theme-toggle-icon" size={14} aria-hidden="true" />
+            <Moon className="theme-toggle-icon" size={14} aria-hidden="true" />
+            <span className="theme-toggle-thumb" aria-hidden="true">
+              {dark ? <Moon size={14} /> : <Sun size={14} />}
+            </span>
+            <span className="sr-only">{dark ? lightLabel : darkLabel}</span>
           </button>
           <Link className="btn" href="/contact?type=partnership">{cta}</Link>
           <button className="menu-btn" type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)}>

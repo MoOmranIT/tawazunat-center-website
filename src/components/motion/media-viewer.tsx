@@ -1,5 +1,6 @@
 "use client";
 
+import { Play } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
@@ -64,7 +65,7 @@ export function MediaViewer({ items, label }: { items: ViewerItem[]; label: stri
             <button type="button" className="media-open" onClick={() => { setOpenId(item.id); setPlaying(false); }} aria-label={`فتح ${item.title}`}>
               <SkeletonMedia src={item.poster} alt={item.posterAlt} aspect="16 / 10" sizes="30vw" />
               <span className="shade" />
-              <span className="play" aria-hidden="true">▶</span>
+              <span className="play" aria-hidden="true"><Play size={16} fill="currentColor" /></span>
               <span className="body">
                 <h3>{item.title}</h3>
                 <p>{item.caption}</p>
