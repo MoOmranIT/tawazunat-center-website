@@ -20,21 +20,21 @@ export default function InitiativesPage() {
         data={[
           periodicalSchema(),
           ...scholarlyArticleSchemas(),
-          breadcrumbSchema([{ name: "الرئيسية", path: "/" }, { name: "المبادرات والمجلة", path: "/initiatives" }]),
+          breadcrumbSchema([{ name: "الرئيسية", path: "/" }, { name: "المبادرات والبرامج", path: "/initiatives" }]),
         ]}
       />
       <section className="section">
-        <div className="container">
+        <div className="container programs">
           <h1 className="sec-title">المبادرات والبرامج</h1>
           <p className="hero-desc">{page.geo.aiSummary}</p>
+          <a className="text-link" href="#journal">المجلة العلمية ↓</a>
           <InitiativeBrowser items={items} />
         </div>
       </section>
       <section className="section journal-sec" id="journal">
         <div className="container">
-          <p className="kicker latin">{ui.journalKicker.ar}</p>
-          <h2 className="sec-title">المجلة العلمية</h2>
           <JournalShowcase
+            kicker={ui.journalKicker.ar}
             line1={journal.titleLines[0].ar}
             line2={journal.titleLines[1].ar}
             vol={journal.issue.label}

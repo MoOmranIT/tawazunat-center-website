@@ -9,7 +9,6 @@ export function SiteFooter() {
   const ui = getUi();
   return (
     <footer className="site-footer">
-      <div className="grain" />
       <div className="container footer-grid">
         <div>
           <Logo tone="white" width={280} />
@@ -27,9 +26,9 @@ export function SiteFooter() {
           <h2>التواصل والمكاتب</h2>
           <ul>
             {site.offices.map((office) => (
-              <li key={office.id} className="latin">{office.phone} · {office.city.ar}</li>
+              <li key={office.id}>{office.city.ar} · <a className="latin" href={`tel:${office.phone.replace(/\s/g, "")}`}>{office.phone}</a></li>
             ))}
-            <li className="latin">{site.email}</li>
+            <li><a className="latin" href={`mailto:${site.email}`}>{site.email}</a></li>
             <li className="latin">{site.websiteLabel}</li>
           </ul>
         </div>

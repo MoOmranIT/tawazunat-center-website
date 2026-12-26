@@ -12,7 +12,7 @@ function walk(dir) {
     const stat = statSync(path);
     if (stat.isDirectory()) walk(path);
     else if (/\.(ts|tsx|js|mjs|css|txt|json|md|svg|html)$/.test(name)) {
-      if (path.endsWith("scripts/validate-content.mjs") || path.endsWith("src/lib/forbidden.ts")) continue;
+      if (path === join("scripts", "validate-content.mjs") || path === join("src", "lib", "forbidden.ts")) continue;
       const text = readFileSync(path, "utf8");
       if (text.includes(FORBIDDEN)) hits.push(path);
     }

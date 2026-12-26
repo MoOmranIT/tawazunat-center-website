@@ -33,7 +33,7 @@ export function buildLlmsTxt(full = false) {
     `- الرئيسية: ${site.url}/`,
     `- كلمة المجلس: ${site.url}/#board`,
     `- من نحن: ${site.url}/about`,
-    `- المبادرات والمجلة: ${site.url}/initiatives`,
+    `- المبادرات والبرامج: ${site.url}/initiatives`,
     `- مؤشر توازنات: ${site.url}/tawazunat-index`,
     `- المجلة العلمية: ${site.url}/initiatives#journal`,
     `- المكتبة المعرفية: ${site.url}/library`,

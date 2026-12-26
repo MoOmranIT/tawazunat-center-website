@@ -13,9 +13,9 @@ export default function EnglishStubPage() {
   return (
     <PublicShell>
       <section className="section">
-        <div className="container">
+        <div className="container english">
           <h1 className="sec-title">{ui.englishSoon.ar}</h1>
-          <p className="hero-desc">{site.description.en}</p>
+          <p lang="en" dir="ltr" className="hero-desc">{site.description.en}</p>
           <p><Link className="btn" href="/">العودة إلى النسخة العربية</Link></p>
         </div>
       </section>

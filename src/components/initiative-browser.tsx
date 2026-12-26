@@ -24,17 +24,18 @@ export function InitiativeBrowser({ items }: { items: Initiative[] }) {
   }, [items, query]);
 
   return (
-    <div>
+    <>
       <label className="initiative-filter">
         تصفية المبادرات والبرامج
         <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="ابحث في المبادرات والبرامج" />
       </label>
-      <div className="init-grid" style={{ marginTop: 24 }}>
+      {!visible.length && <p role="status">لا توجد نتائج مطابقة.</p>}
+      <div className="init-grid">
         {visible.map((item) => (
           <Link className={`initiative${item.featured ? " featured" : ""}`} href={`/initiatives/${item.slug}`} key={item.id}>
-            <Image src={item.image} alt={item.imageAlt.ar} width={640} height={360} />
+            <Image src={item.image} alt={item.imageAlt.ar} width={960} height={540} />
             <span className="pad">
-              <span className="top"><span className="num latin">{item.number}{item.featured ? " · FLAGSHIP" : ""}</span><span>↙</span></span>
+              <span className="top"><bdi className="num latin">{item.number}{item.featured && " · FLAGSHIP"}</bdi>{!item.featured && <span aria-hidden="true">↙</span>}</span>
               <span>
                 <h2>{item.title.ar}</h2>
                 <p>{item.summary.ar}</p>
@@ -43,6 +44,6 @@ export function InitiativeBrowser({ items }: { items: Initiative[] }) {
           </Link>
         ))}
       </div>
-    </div>
+    </>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useMemo, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 
 const SPRING_BAR = { type: "spring" as const, stiffness: 420, damping: 20, mass: 0.5 };
 const BARS = 32;
@@ -9,6 +9,13 @@ const SPREAD = 2.6;
 
 function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value));
+}
+
+function snap(value: number, min: number, max: number, step: number) {
+  if (!(max > min)) return min;
+  if (!(step > 0)) return clamp(value, min, max);
+  const snapped = Math.round((value - min) / step) * step + min;
+  return clamp(Number(snapped.toFixed(6)), min, max);
 }
 
 export function WaveSlider({
@@ -32,47 +39,58 @@ export function WaveSlider({
 }) {
   const reduce = useReducedMotion();
   const trackRef = useRef<HTMLDivElement>(null);
+  const draggingRef = useRef(false);
   const [dragging, setDragging] = useState(false);
   const percent = max > min ? ((value - min) / (max - min)) * 100 : 0;
   const keys = useMemo(() => Array.from({ length: bars }, (_, i) => `bar-${i}`), [bars]);
   const head = (percent / 100) * (bars - 1);
 
   function commitFromX(clientX: number) {
-    const rect = trackRef.current?.getBoundingClientRect();
-    if (!rect || rect.width === 0) return;
-    const ratio = clamp((clientX - rect.left) / rect.width, 0, 1);
-    const raw = min + ratio * (max - min);
-    const snapped = Math.round((raw - min) / step) * step + min;
-    onValueChange(clamp(snapped, min, max));
+    const track = trackRef.current;
+    const rect = track?.getBoundingClientRect();
+    if (!track || !rect || rect.width === 0) return;
+    const rtl = getComputedStyle(track).direction === "rtl";
+    const rawRatio = clamp((clientX - rect.left) / rect.width, 0, 1);
+    const ratio = rtl ? 1 - rawRatio : rawRatio;
+    onValueChange(snap(min + ratio * (max - min), min, max, step));
   }
 
-  function onPointerDown(event: PointerEvent<HTMLDivElement>) {
+  function onPointerDown(event: ReactPointerEvent<HTMLDivElement>) {
+    draggingRef.current = true;
     setDragging(true);
     event.currentTarget.setPointerCapture(event.pointerId);
     commitFromX(event.clientX);
+    trackRef.current?.querySelector("button")?.focus({ preventScroll: true });
   }
 
-  function onPointerMove(event: PointerEvent<HTMLDivElement>) {
-    if (!dragging) return;
+  function onPointerMove(event: ReactPointerEvent<HTMLDivElement>) {
+    if (!draggingRef.current) return;
     commitFromX(event.clientX);
   }
 
   function endDrag() {
+    draggingRef.current = false;
     setDragging(false);
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
+    const rtl = getComputedStyle(event.currentTarget).direction === "rtl"
+      || document.documentElement.dir === "rtl";
+    const decrease = rtl ? "ArrowRight" : "ArrowLeft";
+    const increase = rtl ? "ArrowLeft" : "ArrowRight";
     const map: Record<string, number> = {
-      ArrowRight: value + step,
+      [increase]: value + step,
       ArrowUp: value + step,
-      ArrowLeft: value - step,
+      [decrease]: value - step,
       ArrowDown: value - step,
       Home: min,
       End: max,
+      PageUp: value + step * 10,
+      PageDown: value - step * 10,
     };
     if (event.key in map) {
       event.preventDefault();
-      onValueChange(clamp(map[event.key], min, max));
+      onValueChange(snap(map[event.key], min, max, step));
     }
   }
 
@@ -80,7 +98,7 @@ export function WaveSlider({
     <div
       ref={trackRef}
       className="wave-slider"
-      dir="ltr"
+      dir="rtl"
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={endDrag}
@@ -108,6 +126,7 @@ export function WaveSlider({
         aria-valuemax={max}
         aria-valuenow={value}
         aria-valuetext={valueText}
+        aria-orientation="horizontal"
         onKeyDown={onKeyDown}
       />
     </div>

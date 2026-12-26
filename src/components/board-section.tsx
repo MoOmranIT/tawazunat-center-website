@@ -9,10 +9,10 @@ export function BoardSection() {
     <section className="section section-tint" id="board">
       <div className="container">
         <h2 className="sec-title">{ui.leadershipHeading.ar}</h2>
-        <div className="trustees" style={{ marginTop: 36 }}>
+        <div className="trustees">
           {leaders.map((person) => (
             <article className="trustee" key={person.id}>
-              <Image src={person.image} alt={person.imageAlt.ar} width={168} height={210} />
+              <Image src={person.image} alt={person.imageAlt.ar} width={300} height={375} />
               <div>
                 <span className={`role${person.slug.includes("shatha") ? " vice" : ""}`}>{person.role.ar}</span>
                 <blockquote className="quote">

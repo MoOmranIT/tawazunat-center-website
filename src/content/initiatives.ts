@@ -69,7 +69,7 @@ export const initiativesPage = {
   title: L("المبادرات والبرامج", "Initiatives and programs"),
   seo: seo({
     path: "/initiatives",
-    title: "المبادرات والمجلة | مركز توازنات",
+    title: "المبادرات والبرامج | مركز توازنات",
     description: "مبادرات وبرامج مركز توازنات للشراكات الجيوستراتيجية، ومنها مؤشر توازنات السنوي ومؤتمر توازنات الدولي ومجلة توازنات العلمية.",
   }),
   geo: geo({

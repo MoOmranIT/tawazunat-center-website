@@ -37,7 +37,7 @@ export function ContactForm({
       }}
     >
       <label>{labels.name}<input name="name" required autoComplete="name" /></label>
-      <label>{labels.email}<input name="email" type="email" required autoComplete="email" /></label>
+      <label>{labels.email}<input name="email" dir="ltr" type="email" required autoComplete="email" /></label>
       <label>{labels.subject}<input name="subject" required defaultValue={defaultSubject} /></label>
       <label>{labels.message}<textarea name="message" required rows={5} /></label>
       <button className="btn" type="submit">{labels.send}</button>

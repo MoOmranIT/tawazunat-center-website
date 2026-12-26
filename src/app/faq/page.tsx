@@ -13,9 +13,9 @@ export default function FaqPage() {
     <PublicShell>
       <JsonLd data={[faqSchema(), breadcrumbSchema([{ name: "الرئيسية", path: "/" }, { name: page.title.ar, path: "/faq" }])]} />
       <section className="section">
-        <div className="container">
+        <div className="container questions">
           <h1 className="sec-title">{page.title.ar}</h1>
-          <div className="faq-list" style={{ marginTop: 28 }}>
+          <div className="faq-list">
             {faqs.map((item) => (
               <article className="faq-item" key={item.id}>
                 <h2>{item.question.ar}</h2>
