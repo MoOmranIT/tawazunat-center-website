@@ -20,7 +20,6 @@ export function Logo({
       height={height}
       priority={priority}
       className={className}
-      style={{ width, height: "auto", aspectRatio: "1880 / 587" }}
     />
   );
 }

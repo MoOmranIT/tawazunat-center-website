@@ -1,23 +1,25 @@
+import { Partnership } from "@/components/partnership";
+import { HeroSearch } from "@/components/search-expand";
 import Link from "next/link";
 import { BoardSection } from "@/components/board-section";
 import { ContentSlider } from "@/components/content-slider";
 import { HashRedirect } from "@/components/hash-redirect";
+import { HeroHeading } from "@/components/hero-heading";
 import { HeroMap } from "@/components/hero";
 import { JsonLd } from "@/components/json-ld";
 import { PublicShell } from "@/components/public-shell";
 import { StatsMarquee } from "@/components/stats-marquee";
-import { getContact, getHero, getMedia, getNews, getSite, getStats, getUi } from "@/lib/cms";
+import { getHero, getIndexProgram, getMedia, getNews, getSite, getStats, getUi } from "@/lib/cms";
 import { breadcrumbSchema, organizationSchema, personSchemas } from "@/lib/schema";
 import { metadataFromSeo } from "@/lib/seo";
 
 export const metadata = metadataFromSeo(getSite().seo);
 
 export default function HomePage() {
-  const site = getSite();
   const ui = getUi();
   const hero = getHero();
+  const index = getIndexProgram();
   const stats = getStats();
-  const contact = getContact();
   const news = getNews();
   const media = getMedia();
 
@@ -26,14 +28,9 @@ export default function HomePage() {
       <HashRedirect />
       <JsonLd data={[organizationSchema(), ...personSchemas(), breadcrumbSchema([{ name: "الرئيسية", path: "/" }])]} />
       <section className="hero" id="top">
-        <div className="hero-grid" />
-        <div className="grain" />
         <div className="container hero-layout">
           <div>
-            <h1>
-              <span className="line"><span>{hero.line1.ar}</span></span>
-              <span className="line line2"><span>{hero.line2.ar}</span></span>
-            </h1>
+            <HeroHeading line1={hero.line1.ar} line2={hero.line2.ar} />
             <p className="hero-desc">{hero.description.ar}</p>
             <div className="hero-ctas">
               <Link className="btn-hero" href="/initiatives">
@@ -42,6 +39,7 @@ export default function HomePage() {
               </Link>
               <Link className="text-link" href="/about">{ui.heroSecondary.ar} ←</Link>
             </div>
+            <HeroSearch placeholder={ui.searchPlaceholder.ar} />
           </div>
           <HeroMap kuwait={hero.kuwaitLabel.ar} kuwaitRole={hero.kuwaitRole.ar} riyadh={hero.riyadhLabel.ar} />
         </div>
@@ -51,9 +49,10 @@ export default function HomePage() {
 
       <BoardSection />
 
-      <section className="section">
-        <div className="container home-sliders">
+      <section className="section home-news">
+        <div className="container">
           <ContentSlider
+            variant="news"
             label="الأخبار والفعاليات"
             listingHref="/news"
             listingLabel={ui.allNews.ar}
@@ -64,9 +63,16 @@ export default function HomePage() {
               image: item.image,
               imageAlt: item.imageAlt.ar,
               kicker: item.category.ar,
+              meta: item.dateLabel.ar,
             }))}
           />
+        </div>
+      </section>
+
+      <section className="section home-visuals">
+        <div className="container">
           <ContentSlider
+            variant="media"
             label="المكتبة المرئية"
             listingHref="/visuals"
             listingLabel={ui.allMedia.ar}
@@ -85,40 +91,20 @@ export default function HomePage() {
       <section className="section section-tint" id="index-hook">
         <div className="container index-hook">
           <div>
-            <span className="kicker">مؤشر توازنات</span>
+            <span className="kicker">{index.releaseStatus.ar}</span>
             <h2 className="sec-title">مؤشر توازنات السنوي</h2>
             <p className="hero-desc">إصدار بحثي دوري بمنهجية معلنة. الإصدار الأول قريباً، والأرقام المعروضة تمثيل منهجي توضيحي.</p>
+            <Link className="text-link" href="/tawazunat-index">استكشف المؤشر ←</Link>
           </div>
-          <Link className="btn" href="/tawazunat-index">استكشف المؤشر ←</Link>
+          <ol>{index.pillars.map((pillar) => (
+            <li key={pillar.id}><span className="latin">{pillar.num}</span>{pillar.title.ar}</li>
+          ))}</ol>
         </div>
       </section>
 
       <section className="section" id="join">
         <div className="container">
-          <div className="partner">
-            <div className="grain" />
-            <div className="partner-inner">
-              <div>
-                <span className="kicker">{contact.partnershipEyebrow.ar}</span>
-                <h2>
-                  {contact.partnershipTitle.ar}
-                  <br />
-                  {contact.partnershipTitle2.ar}
-                </h2>
-              </div>
-              <div className="partner-actions">
-                <Link href="/contact?type=partnership">
-                  <span>{ui.partnershipCta.ar}</span>
-                  <span aria-hidden="true">←</span>
-                </Link>
-                <Link href="/contact">
-                  <span>{contact.title.ar}</span>
-                  <span aria-hidden="true">←</span>
-                </Link>
-              </div>
-            </div>
-          </div>
-          <p className="hero-desc" style={{ marginTop: 24 }}>{site.email} · {site.offices.map((office) => office.phone).join(" · ")}</p>
+          <Partnership />
         </div>
       </section>
     </PublicShell>

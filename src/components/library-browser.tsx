@@ -1,7 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
-import { useMemo, useState } from "react";
+import Link from "next/link";
+import { useMemo, useEffect, useRef, useState } from "react";
 import { SkeletonMedia } from "@/components/skeleton-media";
 
 type Item = {
@@ -28,6 +28,7 @@ export function LibraryBrowser({
 }) {
   const [category, setCategory] = useState("all");
   const [query, setQuery] = useState(initialQuery);
+  const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState<Item | null>(null);
   const visible = useMemo(() => {
     const needle = query.trim();
@@ -38,16 +39,21 @@ export function LibraryBrowser({
     });
   }, [category, items, query]);
 
+  useEffect(() => {
+    if (open && !dialog.current?.open) dialog.current?.showModal();
+  }, [open]);
+
   return (
     <div>
       <label className="initiative-filter">
         بحث في المكتبة
         <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="ابحث في المكتبة المعرفية" />
       </label>
-      <div className="filters" role="tablist" aria-label="تصنيف المكتبة">
+      <div className="filters" role="group" aria-label="تصنيف المكتبة">
         {categories.map((item) => (
           <button
             key={item.id}
+            aria-pressed={category === item.id}
             type="button"
             className={`chip-btn${category === item.id ? " active" : ""}`}
             onClick={() => setCategory(item.id)}
@@ -57,42 +63,28 @@ export function LibraryBrowser({
         ))}
       </div>
       {visible.length === 0 ? <p className="note">لا توجد نتائج مطابقة.</p> : null}
-      <motion.div className="lib-row" layout>
-        <AnimatePresence mode="popLayout">
-          {visible.map((item) => (
-            <motion.button
-              layout
-              layoutId={item.slug}
-              key={item.slug}
-              type="button"
-              className={`lib-card${item.featured ? " featured" : ""}`}
-              onClick={() => setOpen(item)}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 12 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <SkeletonMedia src={item.image} alt={item.imageAlt.ar} aspect="4 / 5" sizes="30vw" />
-              <span className="shade" />
-              <span className="body">
-                <span className="lib-pill">{item.pill.ar}</span>
-                <h3>{item.title.ar}</h3>
-              </span>
-            </motion.button>
-          ))}
-        </AnimatePresence>
-      </motion.div>
-      {open ? (
-        <div className="drawer-backdrop" onClick={() => setOpen(null)}>
-          <motion.aside
-            className="drawer"
-            layoutId={open.slug}
-            onClick={(event) => event.stopPropagation()}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="library-drawer-title"
+      <div className="lib-row">
+        {visible.map((item) => (
+          <button
+            key={item.slug}
+            type="button"
+            className="lib-card"
+            onClick={() => setOpen(item)}
           >
-            <button className="btn-ghost" type="button" onClick={() => setOpen(null)}>إغلاق</button>
+            <SkeletonMedia src={item.image} alt={item.imageAlt.ar} aspect="4 / 5" sizes="100px" />
+            <span>
+              <span className="kicker">{item.pill.ar}</span>
+              <strong>{item.title.ar}</strong>
+              <span>{item.summary.ar}</span>
+            </span>
+          </button>
+        ))}
+      </div>
+      <dialog ref={dialog} onClose={() => setOpen(null)} className="drawer" aria-labelledby="library-drawer-title"
+        onClick={(event) => { if (event.target === dialog.current) dialog.current.close(); }}>
+        {open && (
+          <div>
+            <button className="btn-ghost" type="button" onClick={() => dialog.current?.close()}>إغلاق</button>
             <p className="kicker">{open.pill.ar}</p>
             <h3 id="library-drawer-title">{open.title.ar}</h3>
             <p>{open.summary.ar}</p>
@@ -103,9 +95,10 @@ export function LibraryBrowser({
               ))}
             </ul>
             <p className="note">ملف PDF يُتاح عند نشر النسخة النهائية.</p>
-          </motion.aside>
-        </div>
-      ) : null}
+            <Link className="text-link" href={`/library/${open.slug}`}>تفاصيل الإصدار ←</Link>
+          </div>
+        )}
+      </dialog>
     </div>
   );
 }

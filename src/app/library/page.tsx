@@ -21,9 +21,18 @@ export default async function LibraryPage({
       <section className="section">
         <div className="container">
           <h1 className="sec-title">{library.page.title.ar}</h1>
-          <div style={{ marginTop: 28 }}>
-            <LibraryCarousel items={library.items} />
-            <LibraryBrowser categories={library.categories} items={library.items} initialQuery={q ?? ""} />
+          <LibraryCarousel items={library.items} />
+          <div className="shelves">
+            {library.shelves.map((shelf) => (
+              <article key={shelf.id}>
+                <span className="latin">{shelf.kicker}</span>
+                <h2>{shelf.title.ar}</h2>
+                <p>{shelf.body.ar}</p>
+              </article>
+            ))}
+          </div>
+          <div id="catalog" className="library-layout">
+            <LibraryBrowser key={q} categories={library.categories} items={library.items} initialQuery={q ?? ""} />
           </div>
         </div>
       </section>

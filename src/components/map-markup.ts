@@ -25,3 +25,10 @@ export const peninsulaMapSvg = `<svg class="hero-drawn-map" viewBox="0 0 600 500
   <path d="M 307 99 L 262 72" stroke="#17478F" stroke-width="1" opacity="0.7"/>
   <path d="M 279 217 L 236 250" stroke="#17478F" stroke-width="1" opacity="0.7"/>
 </svg>`;
+
+export function peninsulaMapSvgPrefixed(prefix: string) {
+  return peninsulaMapSvg
+    .replaceAll("twzGlow", `${prefix}twzGlow`)
+    .replaceAll("twzRoute", `${prefix}twzRoute`)
+    .replace('class="hero-drawn-map"', `class="hero-drawn-map ${prefix}map"`);
+}

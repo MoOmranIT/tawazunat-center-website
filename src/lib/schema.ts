@@ -72,12 +72,12 @@ export function datasetSchema() {
   const index = getIndexProgram();
   return {
     "@context": "https://schema.org",
-    "@type": "Dataset",
-    name: index.dataset.name.ar,
+    "@type": "CreativeWork",
+    name: index.title.ar,
     description: index.geo.aiSummary,
     creator: { "@type": "Organization", name: getSite().name.ar },
-    license: index.dataset.license.ar,
     creativeWorkStatus: index.releaseStatus.ar,
+    conditionsOfAccess: index.dataset.status.ar,
     url: `${siteUrl}/tawazunat-index`,
   };
 }

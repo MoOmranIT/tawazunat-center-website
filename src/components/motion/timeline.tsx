@@ -63,6 +63,7 @@ export function Timeline({ events, label }: { events: TimelineEvent[]; label: st
   }), [scroll, last]);
 
   function onPointerDown(event: ReactPointerEvent<HTMLDivElement>) {
+    if ((event.target as Element).closest("a")) return;
     draggingRef.current = true;
     drag.current = { startX: event.clientX, startScroll: scroll.get(), moved: false };
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -145,8 +146,8 @@ function TimelineCard({
   const zIndex = useTransform(offset, (value) => 20 - Math.round(Math.abs(value) * 4));
 
   return (
-    <motion.article className={`timeline-card${active ? " is-active" : ""}`} style={{ x, scale, zIndex, width: cardWidth, marginLeft: -cardWidth / 2 }} dir="rtl">
-      <SkeletonMedia src={event.image} alt={event.imageAlt} aspect="4 / 5" sizes="380px" />
+    <motion.article inert={!active} className={`timeline-card${active ? " is-active" : ""}`} style={{ x, scale, zIndex, width: cardWidth, marginLeft: -cardWidth / 2 }} dir="rtl">
+      <SkeletonMedia src={event.image} alt={event.imageAlt} aspect="16 / 9" sizes="380px" />
       <p className="timeline-date">{event.dateLabel}</p>
       <h3>{event.title}</h3>
       <p>{event.summary}</p>

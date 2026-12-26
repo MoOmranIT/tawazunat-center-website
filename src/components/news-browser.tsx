@@ -23,9 +23,9 @@ export function NewsBrowser({ items }: { items: NewsItem[] }) {
 
   return (
     <div>
-      <div className="filters" role="tablist" aria-label="طريقة العرض">
-        <button type="button" className={`chip-btn${view === "grid" ? " active" : ""}`} onClick={() => setView("grid")}>شبكة</button>
-        <button type="button" className={`chip-btn${view === "timeline" ? " active" : ""}`} onClick={() => setView("timeline")}>الخط الزمني</button>
+      <div className="filters" role="group" aria-label="طريقة العرض">
+        <button type="button" aria-pressed={view === "grid"} className={`chip-btn${view === "grid" ? " active" : ""}`} onClick={() => setView("grid")}>شبكة</button>
+        <button type="button" aria-pressed={view === "timeline"} className={`chip-btn${view === "timeline" ? " active" : ""}`} onClick={() => setView("timeline")}>الخط الزمني</button>
       </div>
       {view === "timeline" ? (
         <Timeline
@@ -43,14 +43,15 @@ export function NewsBrowser({ items }: { items: NewsItem[] }) {
           }))}
         />
       ) : (
-        <div className="faq-list" style={{ marginTop: 24 }}>
-          {items.map((item) => (
-            <article className="faq-item news-grid-card" key={item.id}>
-              <SkeletonMedia src={item.image} alt={item.imageAlt.ar} aspect="16 / 10" sizes="(max-width: 800px) 92vw, 280px" />
+        <div className="news-grid">
+          {items.map((item, index) => (
+            <article className="news-grid-card" key={item.id}>
+              <SkeletonMedia src={item.image} alt={item.imageAlt.ar} aspect="16 / 10" sizes="(max-width: 800px) 92vw, 48vw" />
               <div>
+                <p className="byline"><span>{item.category.ar}</span> <time dateTime={item.date}>{item.dateLabel.ar}</time></p>
                 <h2><Link href={`/news/${item.slug}`}>{item.title.ar}</Link></h2>
                 <p>{item.summary.ar}</p>
-                <time dateTime={item.date}>{item.dateLabel.ar}</time>
+                {!index && <span className="event-more">تفاصيل الفعالية ←</span>}
               </div>
             </article>
           ))}

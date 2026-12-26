@@ -7,7 +7,7 @@ import "./globals.css";
 
 const display = Alexandria({
   subsets: ["arabic", "latin"],
-  weight: ["400", "500", "700", "800"],
+  weight: ["300", "400", "500", "700", "800"],
   variable: "--font-display",
   display: "swap",
 });

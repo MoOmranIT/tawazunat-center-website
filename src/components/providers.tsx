@@ -17,9 +17,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     if (reduce) return;
     gsap.registerPlugin(ScrollTrigger);
     const lenis = new Lenis({
-      duration: 1.05,
-      smoothWheel: true,
-      wheelMultiplier: 0.92,
+      smoothWheel: false,
     });
     lenisRef.current = lenis;
     lenis.on("scroll", ScrollTrigger.update);

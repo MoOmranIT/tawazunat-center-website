@@ -106,13 +106,8 @@ export const about = {
   id: "about",
   slug: "about",
   title: L("من نحن؟", "About us"),
-  kicker: L("عن توازنات", "About Tawazunat"),
   heading: L("مركز فكري وبحثي بشراكة سعودية–كويتية", "A research center in a Saudi–Kuwaiti partnership"),
   headingLines: [L("مركز فكري وبحثي", "A think tank and research center"), L("بشراكة سعودية–كويتية", "in a Saudi–Kuwaiti partnership")],
-  aside: L(
-    "«نرصد التحولات ونوازن الرؤى» · نرصد تغيرات السياسة لإدارة الحاضر واستشراف المستقبل.",
-    "We observe shifts and balance perspectives.",
-  ),
   paragraphs: [
     L(
       "في ظل ما نعيشه اليوم من تسارع للتحولات السياسية والاقتصادية والتقنية، وتشابك المصالح والقضايا العابرة للحدود، تبرز الحاجة إلى مؤسسات فكرية قادرة على إنتاج المعرفة، وقراءة المتغيرات، وبناء جسور للحوار والتعاون.",
@@ -141,10 +136,6 @@ export const about = {
       "The center contributes rigorous research, objective insight, and partnerships based on mutual respect.",
     ),
   },
-  valuesIntro: L(
-    "تستند أعمال المركز إلى منظومة من القيم التي توجّه قراراته، وتحكم علاقاته، وتعكس هويته المؤسسية.",
-    "The center’s work rests on values that guide decisions and relationships.",
-  ),
   values: [
     { id: "objectivity", num: "01", title: L("الموضوعية", "Objectivity"), body: L("نعتمد المنهج العلمي، والتحليل الرصين، والطرح المتوازن في دراسة القضايا الدولية، مع الالتزام بالدقة والنزاهة الفكرية.", "We rely on scholarly method, rigorous analysis, and balanced treatment.") },
     { id: "neutrality", num: "02", title: L("الحياد", "Neutrality"), body: L("نتعامل مع القضايا والموضوعات بإنصاف واتزان، ونلتزم بعدم الانحياز، مع احترام اختلاف الرؤى والثقافات والمصالح المشروعة.", "We treat issues fairly and without bias.") },

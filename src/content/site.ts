@@ -81,7 +81,7 @@ export const navigation: { header: NavLink[]; footerCenter: NavLink[]; footerKno
   header: [
     { href: "/", label: L("الرئيسية", "Home") },
     { href: "/about", label: L("من نحن", "About") },
-    { href: "/initiatives", label: L("المبادرات والمجلة", "Initiatives and journal") },
+    { href: "/initiatives", label: L("المبادرات والبرامج", "Initiatives and programs") },
     { href: "/tawazunat-index", label: L("مؤشر توازنات", "Tawazunat Index") },
     { href: "/library", label: L("المكتبة المعرفية", "Library") },
     { href: "/visuals", label: L("المرئيات", "Media") },
@@ -90,7 +90,7 @@ export const navigation: { header: NavLink[]; footerCenter: NavLink[]; footerKno
   footerCenter: [
     { href: "/about", label: L("عن توازنات", "About Tawazunat") },
     { href: "/about", label: L("مجالات العمل الستة", "Six fields of work") },
-    { href: "/initiatives", label: L("المبادرات والمجلة", "Initiatives and journal") },
+    { href: "/initiatives", label: L("المبادرات والبرامج", "Initiatives and programs") },
     { href: "/#board", label: L("كلمة رئيس المجلس ونائبه", "Chair and vice-chair messages") },
   ],
   footerKnowledge: [
@@ -152,8 +152,8 @@ export const ui = {
   transcriptHeading: L("النص", "Transcript"),
   gatewayHeading: L("صفحات المركز", "Center pages"),
   gatewayIntro: L(
-    "صفحات المركز، من التعريف والمبادرات والمجلة إلى المؤشر والمكتبة والتواصل.",
-    "Center pages, from the introduction and the initiatives and journal to the index, library, and contact.",
+    "صفحات المركز، من التعريف والمبادرات والبرامج إلى المؤشر والمكتبة والتواصل.",
+    "Center pages, from the introduction and the initiatives and programs to the index, library, and contact.",
   ),
   openPage: L("افتح الصفحة", "Open the page"),
   contactName: L("الاسم", "Name"),
